@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>زغلول — صاحبك اللي عايش في الموبايل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lemonada:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160f1e; --bg2:#21142e; --card:#2a1b3a; --card2:#332145;
+  --ink:#fff4e3; --muted:#d8c3a5; --faint:#a98f73;
+  --amber:#ffb347; --amber2:#ff8a3d; --terra:#e0654a; --teal:#2bb3a3; --teal-d:#177e72;
+  --rose:#ff7d9c; --line:rgba(255,196,130,.16);
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 85% -10%,rgba(255,138,61,.20),transparent 60%),
+    radial-gradient(800px 600px at 0% 110%,rgba(43,179,163,.14),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  min-height:100dvh;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,220,170,.14) 1px,transparent 1.4px);
+  background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 70%);}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none;min-height:44px}
+input,select{font-family:inherit}
+.app{position:relative;max-width:560px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+/* ---------- header ---------- */
+header.top{display:flex;align-items:center;gap:10px;padding:12px 16px 8px}
+.mini-face{width:46px;height:46px;flex:0 0 46px;border-radius:16px;background:linear-gradient(145deg,#ffcf87,#e0654a);
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(224,101,74,.4);border:2px solid rgba(255,255,255,.25)}
+.mini-face svg{width:34px;height:34px}
+.top .who{flex:1;min-width:0}
+.top h1{font-family:"Lemonada",cursive;font-size:19px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .moodline{font-size:12px;color:var(--muted);font-weight:700;line-height:1.45}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);display:grid;place-items:center;transition:transform .15s,background .15s}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.off svg{stroke:var(--faint)}
+.level-chip{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(255,179,71,.22),rgba(224,101,74,.22));
+  border:1px solid rgba(255,179,71,.45);border-radius:999px;padding:6px 12px;font-weight:900;font-size:12.5px;color:#ffd9a0;white-space:nowrap}
+.level-chip svg{width:15px;height:15px;fill:var(--rose)}
+/* ---------- main / tabs ---------- */
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 18px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.tabpage{display:none;animation:pagein .35s ease}
+.tabpage.active{display:block}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---------- scene ---------- */
+.scene-wrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid rgba(255,196,130,.25);background:#241631}
+.scene-wrap svg.scene{display:block;width:100%;height:auto}
+.bubble{position:absolute;top:14px;inset-inline-start:14px;max-width:72%;z-index:5;
+  background:rgba(255,248,236,.97);color:#3a2415;border-radius:18px;border-end-start-radius:4px;
+  padding:10px 14px;font-weight:800;font-size:15px;line-height:1.55;box-shadow:0 10px 26px rgba(0,0,0,.35);
+  animation:bubblein .4s cubic-bezier(.2,1.6,.4,1)}
+.bubble small{display:block;font-size:11px;color:#a06a3b;font-weight:900;margin-bottom:1px}
+@keyframes bubblein{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.scene-tag{position:absolute;bottom:12px;inset-inline-end:12px;z-index:5;background:rgba(22,13,30,.72);
+  backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  font-size:11.5px;font-weight:800;color:#ffd9a0}
+.zzz{position:absolute;z-index:6;font-family:"Lemonada",cursive;font-weight:700;color:#cfe8ff;
+  opacity:0;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sleeping .zzz{animation:zfloat 2.6s ease-in infinite}
+.zzz.z1{top:26%;inset-inline-start:56%;font-size:20px}
+.zzz.z2{top:22%;inset-inline-start:62%;font-size:27px;animation-delay:.85s}
+.zzz.z3{top:17%;inset-inline-start:69%;font-size:36px;animation-delay:1.7s}
+@keyframes zfloat{0%{opacity:0;transform:translateY(10px) rotate(-6deg)}35%{opacity:1}100%{opacity:0;transform:translateY(-26px) rotate(8deg)}}
+.food-float{position:absolute;z-index:7;font-size:44px;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.food-float.go{animation:foodgo 1.15s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes foodgo{0%{opacity:0;transform:translateY(46px) scale(.5) rotate(-14deg)}
+  35%{opacity:1;transform:translateY(-6px) scale(1.15) rotate(6deg)}
+  70%{opacity:1;transform:translateY(4px) scale(.9)}
+  100%{opacity:0;transform:translateY(14px) scale(.35)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+.flash.go{animation:flashgo .45s ease}
+@keyframes flashgo{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}
+.heart-pop{position:absolute;z-index:7;pointer-events:none;animation:heartup 1.6s ease-out forwards}
+@keyframes heartup{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-86px) scale(1.25) rotate(14deg)}}
+.play-layer{position:absolute;inset:0;z-index:9;display:none}
+.play-layer.on{display:block}
+.play-star{position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffe9b0,#ffb347 65%,#ff8a3d);
+  box-shadow:0 0 22px rgba(255,179,71,.85);animation:starpop .3s cubic-bezier(.2,1.8,.4,1)}
+.play-star svg{width:26px;height:26px;fill:#7a3c00}
+@keyframes starpop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1)}}
+.play-hud{position:absolute;top:12px;inset-inline:0;text-align:center;font-weight:900;font-size:16px;
+  color:#ffe9b0;text-shadow:0 2px 12px rgba(0,0,0,.8);pointer-events:none}
+/* svg character animation */
+#zag{animation:bob 3.2s ease-in-out infinite;transform-origin:200px 400px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sleeping-scene #zag{animation:breath 3.8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:translateY(2px) rotate(-1.2deg)}50%{transform:translateY(5px) rotate(-1.2deg)}}
+#zag.laughing{animation:laughshake .16s ease-in-out 7}
+@keyframes laughshake{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+#zag.jumping{animation:jump .55s cubic-bezier(.3,1.6,.5,1) 2}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-30px)}}
+#arm-wave{transform-origin:262px 252px}
+#zag.waving #arm-wave{animation:wave .5s ease-in-out 5}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+#eyes-normal{animation:blink 4.6s infinite;transform-origin:200px 152px}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+.steam{animation:steamup 2.2s ease-in-out infinite;opacity:0}
+@keyframes steamup{0%{opacity:0;transform:translateY(4px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-9px)}}
+.rain-line{animation:rainfall .7s linear infinite}
+@keyframes rainfall{from{transform:translateY(-14px)}to{transform:translateY(16px)}}
+.expr-part{display:none}
+svg[data-expr="normal"] .e-normal,svg[data-expr="sad"] .e-normal,svg[data-expr="thinking"] .e-normal{display:block}
+svg[data-expr="happy"] .e-happy,svg[data-expr="laugh"] .e-happy{display:block}
+svg[data-expr="sleepy"] .e-closed{display:block}
+svg[data-expr="love"] .e-heart{display:block}
+svg[data-expr="wink"] .e-wink{display:block}
+svg[data-expr="surprised"] .e-wide{display:block}
+svg[data-expr="normal"] .m-smile,svg[data-expr="love"] .m-smile,svg[data-expr="thinking"] .m-think{display:block}
+svg[data-expr="happy"] .m-laugh,svg[data-expr="laugh"] .m-laugh{display:block}
+svg[data-expr="sad"] .m-sad{display:block}
+svg[data-expr="sleepy"] .m-sleep{display:block}
+svg[data-expr="surprised"] .m-o{display:block}
+svg[data-expr="wink"] .m-smirk{display:block}
+svg[data-expr="normal"] .b-normal,svg[data-expr="love"] .b-normal,svg[data-expr="wink"] .b-normal{display:block}
+svg[data-expr="happy"] .b-up,svg[data-expr="laugh"] .b-up,svg[data-expr="surprised"] .b-up{display:block}
+svg[data-expr="sad"] .b-sad{display:block}
+svg[data-expr="thinking"] .b-think{display:block}
+.prop{display:none}
+svg[data-prop="coffee"] .prop-coffee,svg[data-prop="book"] .prop-book,
+svg[data-prop="camera"] .prop-camera,svg[data-prop="ball"] .prop-ball{display:block}
+#sky-stars,#sky-moon,#sky-sun,#rain-g{display:none}
+svg[data-sky="night"] #sky-stars,svg[data-sky="night"] #sky-moon{display:block}
+svg[data-sky="dawn"] #sky-sun,svg[data-sky="day"] #sky-sun,svg[data-sky="dusk"] #sky-sun{display:block}
+svg[data-rain="1"] #rain-g{display:block}
+#lamp-glow{transition:opacity .8s}
+svg[data-lamp="off"] #lamp-glow{opacity:.06}
+svg[data-lamp="bright"] #lamp-glow{opacity:1}
+/* ---------- meters / actions ---------- */
+.meters{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:12px}
+.meter{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:9px 12px}
+.meter .lab{font-size:11.5px;font-weight:900;color:var(--muted);display:flex;justify-content:space-between}
+.meter .bar{height:8px;border-radius:99px;background:rgba(0,0,0,.4);margin-top:6px;overflow:hidden}
+.meter .fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,1,.3,1)}
+.fill.food{background:linear-gradient(90deg,#ff8a3d,#ffb347)}
+.fill.energy{background:linear-gradient(90deg,#2bb3a3,#7fe3d4)}
+.fill.friend{background:linear-gradient(90deg,#ff7d9c,#ffb347)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.act{border-radius:18px;padding:12px 4px 10px;font-weight:900;font-size:13.5px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 22px rgba(0,0,0,.35);
+  transition:transform .15s}
+.act:active{transform:scale(.93)}
+.act svg{width:25px;height:25px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act.a-feed{background:linear-gradient(150deg,#ff9a3d,#e0654a)}
+.act.a-play{background:linear-gradient(150deg,#2bb3a3,#177e72)}
+.act.a-sleep{background:linear-gradient(150deg,#7a5fd0,#4a3a8f)}
+.act.a-voice{background:linear-gradient(150deg,#e0658a,#b03a63)}
+.section-t{font-family:"Lemonada",cursive;font-size:15.5px;margin:20px 2px 10px;color:#ffd9a0}
+.emo-row{display:flex;flex-wrap:wrap;gap:8px}
+.emo{border:1.5px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;
+  padding:9px 16px;font-weight:900;font-size:14px;transition:transform .15s,background .15s}
+.emo:active{transform:scale(.93)}
+.emo.picked{background:linear-gradient(135deg,rgba(255,179,71,.35),rgba(224,101,74,.35));border-color:var(--amber)}
+/* ---------- daily surprise ---------- */
+.daily{margin-top:20px;border-radius:24px;padding:18px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#3d2154,#5a2a44 60%,#7a3a2e);
+  border:1px solid rgba(255,179,71,.4);box-shadow:var(--shadow)}
+.daily::after{content:"";position:absolute;inset:auto -30px -55px auto;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,179,71,.4),transparent 70%)}
+.daily .kicker{font-size:12px;font-weight:900;color:var(--amber);letter-spacing:.4px}
+.daily h3{font-family:"Lemonada",cursive;margin:4px 0 6px;font-size:19px}
+.daily p{margin:0;color:#ffe8cf;line-height:1.75;font-size:14.5px;font-weight:600;position:relative;z-index:1}
+.daily .open-btn{margin-top:14px;background:linear-gradient(135deg,#ffb347,#ff8a3d);color:#4a2400;
+  font-weight:900;font-size:15.5px;border-radius:16px;padding:13px 22px;width:100%;
+  box-shadow:0 12px 26px rgba(255,138,61,.4);transition:transform .15s;position:relative;z-index:1}
+.daily .open-btn:active{transform:scale(.97)}
+.daily .answer{display:none;margin-top:10px;background:rgba(0,0,0,.3);border-radius:14px;padding:10px 14px}
+.daily .answer.show{display:block}
+.daily .reveal-link{color:#ffd9a0;font-weight:900;text-decoration:underline;padding:8px 2px;font-size:14px}
+.credit{text-align:center;color:var(--faint);font-size:11.5px;font-weight:700;margin:22px 0 4px;line-height:1.9}
+.credit b{color:var(--muted)}
+/* ---------- chat ---------- */
+.chat-head{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.chat-head .dot{width:10px;height:10px;border-radius:50%;background:#5ee08a;box-shadow:0 0 10px #5ee08a}
+.chat-head .dot.sleep{background:#8f9bb3;box-shadow:none}
+.chat-head b{font-size:15px}
+.chat-head span{font-size:12px;color:var(--muted);font-weight:700}
+.msgs{display:flex;flex-direction:column;gap:9px;padding-bottom:6px}
+.msg{max-width:82%;padding:10px 14px;border-radius:19px;line-height:1.7;font-size:14.5px;font-weight:600;
+  animation:bubblein .3s ease;word-break:break-word}
+.msg.him{align-self:flex-start;background:#fff8ec;color:#3a2415;border-end-start-radius:5px}
+.msg.me{align-self:flex-end;background:linear-gradient(140deg,#2bb3a3,#177e72);color:#fff;border-end-end-radius:5px}
+.msg .when{display:block;font-size:10px;opacity:.55;font-weight:800;margin-top:3px}
+.typing{align-self:flex-start;background:#fff8ec;border-radius:19px;border-end-start-radius:5px;padding:13px 16px;display:flex;gap:5px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#c98d54;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.quick button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;
+  padding:8px 14px;font-weight:800;font-size:13px}
+.quick button:active{transform:scale(.94)}
+.composer{display:flex;gap:9px;position:sticky;bottom:0;padding:10px 0 4px;
+  background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.composer input{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1.5px solid var(--line);
+  border-radius:17px;padding:13px 16px;color:var(--ink);font-size:15px;font-weight:700;outline:none}
+.composer input:focus{border-color:var(--amber)}
+.composer input::placeholder{color:var(--faint)}
+.send-btn{flex:0 0 54px;border-radius:17px;background:linear-gradient(140deg,#ffb347,#ff8a3d);
+  display:grid;place-items:center;box-shadow:0 10px 22px rgba(255,138,61,.35)}
+.send-btn:active{transform:scale(.92)}
+.send-btn svg{width:23px;height:23px;fill:#4a2400;transform:scaleX(-1)}
+/* ---------- secrets ---------- */
+.level-card{border-radius:24px;padding:18px;background:linear-gradient(140deg,#332145,#4a2a44);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.level-card h3{font-family:"Lemonada",cursive;margin:0 0 4px;font-size:18px;color:#ffd9a0}
+.level-card p{margin:0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.7}
+.level-card .bar{height:11px;border-radius:99px;background:rgba(0,0,0,.45);margin-top:12px;overflow:hidden}
+.level-card .fill{height:100%;background:linear-gradient(90deg,#ff7d9c,#ffb347);border-radius:99px;transition:width .7s}
+.secret-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.secret{border-radius:19px;padding:15px;text-align:right;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);transition:transform .15s;width:100%}
+.secret:active{transform:scale(.97)}
+.secret .s-ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:8px;
+  background:linear-gradient(140deg,rgba(255,179,71,.3),rgba(224,101,74,.3))}
+.secret .s-ico svg{width:20px;height:20px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.secret b{display:block;font-size:14.5px;margin-bottom:3px}
+.secret span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.65;display:block}
+.secret.locked{opacity:.62}
+.secret.locked .s-ico{background:rgba(255,255,255,.07)}
+.secret.locked .s-ico svg{stroke:var(--faint)}
+.secret.opened{border-color:rgba(255,179,71,.55);background:linear-gradient(150deg,rgba(255,179,71,.14),rgba(224,101,74,.1))}
+.list-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:19px;padding:6px 16px}
+.list-row{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.7}
+.list-row:last-child{border-bottom:0}
+.list-row .d{color:var(--amber);font-size:11.5px;font-weight:900;display:block}
+.empty{color:var(--faint);font-weight:700;font-size:13.5px;padding:14px 2px;line-height:1.8}
+/* ---------- settings ---------- */
+.set-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:21px;padding:17px;margin-bottom:13px}
+.set-card label{display:block;font-weight:900;font-size:14px;margin-bottom:8px;color:#ffd9a0}
+.set-card .hint{font-size:12px;color:var(--faint);font-weight:700;margin-top:6px;line-height:1.7}
+.set-card input[type=text],.set-card select{width:100%;background:rgba(0,0,0,.32);border:1.5px solid var(--line);
+  border-radius:14px;padding:12px 14px;color:var(--ink);font-size:15px;font-weight:800;outline:none}
+.set-card input:focus,.set-card select:focus{border-color:var(--amber)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
+.switch-row b{font-size:14.5px}
+.switch-row span{display:block;font-size:12px;color:var(--faint);font-weight:700}
+.switch{width:56px;height:32px;flex:0 0 56px;border-radius:999px;background:rgba(255,255,255,.13);
+  position:relative;transition:background .2s;min-height:32px}
+.switch::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;
+  background:#fff;transition:transform .2s;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.switch.on{background:var(--teal-d)}
+.switch.on::after{transform:translateX(-24px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:center}
+.stat{background:rgba(0,0,0,.28);border-radius:15px;padding:11px 2px}
+.stat b{display:block;font-size:19px;color:var(--amber)}
+.stat span{font-size:11px;color:var(--muted);font-weight:900}
+.danger-btn{width:100%;border:1.5px solid rgba(255,125,156,.55);color:#ff9db4;border-radius:16px;
+  padding:13px;font-weight:900;font-size:14.5px;background:rgba(255,125,156,.08)}
+.danger-btn.armed{background:#b03a63;color:#fff;border-color:#b03a63}
+/* ---------- bottom nav ---------- */
+nav.bottom{display:flex;gap:6px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(24,15,34,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.bottom button{flex:1;border-radius:17px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-weight:900;font-size:12.5px;color:var(--faint);position:relative;transition:color .2s,background .2s}
+nav.bottom button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.active{color:#ffd9a0;background:linear-gradient(150deg,rgba(255,179,71,.22),rgba(224,101,74,.18))}
+nav.bottom .badge{position:absolute;top:5px;inset-inline-end:calc(50% - 24px);width:10px;height:10px;border-radius:50%;
+  background:var(--rose);box-shadow:0 0 0 2px #241631;display:none}
+nav.bottom .badge.show{display:block;animation:twinkle 1.4s infinite}
+.toast{position:fixed;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;
+  display:flex;justify-content:center;z-index:50;pointer-events:none;padding:0 20px}
+.toast div{background:#fff8ec;color:#3a2415;font-weight:900;font-size:14px;border-radius:999px;
+  padding:11px 20px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:.35s;max-width:100%;text-align:center}
+.toast.show div{opacity:1;transform:none}
+@media (min-width:900px){
+  .app{max-width:1060px}
+  #tab-room.active{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  .room-side{min-width:0}
+  #tab-chat,#tab-secrets,#tab-settings{max-width:720px;margin:0 auto;width:100%}
+  .secret-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="mini-face" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#c68863"/><circle cx="15" cy="14" r="6" fill="#2b1a12"/><circle cx="24" cy="11" r="7" fill="#2b1a12"/><circle cx="33" cy="14" r="6" fill="#2b1a12"/><circle cx="18.5" cy="25" r="2.2" fill="#241207"/><circle cx="29.5" cy="25" r="2.2" fill="#241207"/><path d="M18 32q6 5 12 0" stroke="#5a2d12" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="14" cy="30" r="3" fill="#ff9d8a" opacity=".65"/><circle cx="34" cy="30" r="3" fill="#ff9d8a" opacity=".65"/></svg>
+    </div>
+    <div class="who">
+      <h1 id="hdr-name">زغلول</h1>
+      <div class="moodline" id="hdr-mood">صاحبك اللي عايش في الموبايل</div>
+    </div>
+    <div class="level-chip" id="hdr-level" title="مستوى الصداقة">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.3 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+      <span id="hdr-level-t">لسه بنتعرف</span>
+    </div>
+    <button class="icon-btn" id="btn-sound" aria-label="تشغيل أو كتم المؤثرات الصوتية">
+      <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+  <!-- ================= الأوضة ================= -->
+  <section class="tabpage active" id="tab-room">
+    <div class="room-main">
+      <div class="scene-wrap" id="scene-wrap">
+        <svg class="scene" id="scene" viewBox="0 0 400 430" data-expr="normal" data-sky="night" data-rain="0" data-prop="none" data-lamp="on" role="img" aria-label="زغلول قاعد في أوضته في الحارة">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#55304a"/><stop offset=".55" stop-color="#40253f"/><stop offset="1" stop-color="#2c1a30"/>
+            </linearGradient>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d2f5e"/><stop offset="1" stop-color="#4a3a6e"/>
+            </linearGradient>
+            <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffcf87" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hoodie" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2bb3a3"/><stop offset="1" stop-color="#14665c"/>
+            </linearGradient>
+            <clipPath id="winClip"><path d="M282 196 V84 a34 34 0 0 1 68 0 V196 Z"/></clipPath>
+          </defs>
+
+          <rect width="400" height="430" fill="url(#wall)"/>
+          <!-- حائط: طوب خفيف -->
+          <g stroke="rgba(255,205,160,.07)" stroke-width="2">
+            <path d="M0 70H400M0 120H400M0 170H400M0 220H400M0 270H400"/>
+            <path d="M60 45v25M140 45v25M220 45v25M100 95v25M190 95v25M40 145v25M130 145v25M230 145v25M80 195v25M180 195v25"/>
+          </g>
+          <!-- شباك الحارة -->
+          <g>
+            <path d="M276 202 V82 a40 40 0 0 1 80 0 V202 Z" fill="#1c1024"/>
+            <g clip-path="url(#winClip)">
+              <rect id="sky-rect" x="282" y="44" width="68" height="154" fill="url(#skyG)"/>
+              <g id="sky-stars" fill="#ffeec4">
+                <circle cx="294" cy="66" r="1.8"/><circle cx="312" cy="56" r="1.3"/><circle cx="336" cy="74" r="1.7"/>
+                <circle cx="302" cy="92" r="1.2"/><circle cx="344" cy="102" r="1.3"/><circle cx="322" cy="84" r="1.1"/>
+              </g>
+              <g id="sky-moon"><circle cx="330" cy="76" r="13" fill="#ffe9b0"/><circle cx="324" cy="72" r="11" fill="#2a3560"/></g>
+              <g id="sky-sun"><circle cx="330" cy="82" r="15" fill="#ffd166"/><circle cx="330" cy="82" r="21" fill="#ffd166" opacity=".3"/></g>
+              <path d="M282 198 v-34 h16 v-14 h14 v20 h16 v-26 h22 v54 Z" fill="#191024"/>
+              <g fill="#ffcf87"><rect x="290" y="172" width="5" height="7"/><rect x="318" y="158" width="5" height="7"/><rect x="336" y="168" width="5" height="7"/><rect x="302" y="182" width="5" height="7"/></g>
+              <g id="rain-g" stroke="#a8d8ff" stroke-width="2" stroke-linecap="round" opacity=".8">
+                <path class="rain-line" d="M292 60 l-4 12"/><path class="rain-line" style="animation-delay:.2s" d="M308 52 l-4 12"/>
+                <path class="rain-line" style="animation-delay:.4s" d="M326 64 l-4 12"/><path class="rain-line" style="animation-delay:.1s" d="M342 54 l-4 12"/>
+                <path class="rain-line" style="animation-delay:.3s" d="M300 104 l-4 12"/><path class="rain-line" style="animation-delay:.5s" d="M334 108 l-4 12"/>
+              </g>
+            </g>
+            <path d="M316 46 V198 M282 122 H350" stroke="#1c1024" stroke-width="5"/>
+            <rect x="270" y="200" width="92" height="9" rx="4" fill="#5a3428"/>
+            <!-- زرعة على الشباك -->
+            <g><path d="M288 200 h16 l-3 14 h-10 Z" fill="#c65a3a"/>
+              <path d="M296 200 q-9-12-15-13 M296 200 q0-15 4-19 M296 200 q9-11 15-12" stroke="#3fae7a" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+          </g>
+          <!-- بوستر فيلم -->
+          <g transform="rotate(-4 66 108)">
+            <rect x="34" y="66" width="64" height="84" rx="6" fill="#f4e3c2"/>
+            <rect x="40" y="72" width="52" height="52" rx="4" fill="#22304f"/>
+            <circle cx="66" cy="92" r="11" fill="#ffe9b0"/><circle cx="61" cy="89" r="9.5" fill="#22304f"/>
+            <path d="M40 124 l14-16 10 10 8-7 20 13 Z" fill="#141c30"/>
+            <rect x="46" y="130" width="40" height="6" rx="3" fill="#8a5a33"/><rect x="52" y="140" width="28" height="5" rx="2.5" fill="#b98a5a"/>
+          </g>
+          <!-- بوستر ضومنة -->
+          <g transform="rotate(3 66 206)">
+            <rect x="40" y="168" width="52" height="76" rx="6" fill="#173f3a"/>
+            <rect x="52" y="178" width="28" height="52" rx="5" fill="#f7ecd4"/>
+            <path d="M52 204h28" stroke="#8a7a5a" stroke-width="2.4"/>
+            <g fill="#2b1a12"><circle cx="60" cy="188" r="3"/><circle cx="72" cy="188" r="3"/><circle cx="66" cy="196" r="3"/>
+            <circle cx="59" cy="214" r="3"/><circle cx="73" cy="214" r="3"/><circle cx="59" cy="224" r="3"/><circle cx="73" cy="224" r="3"/></g>
+          </g>
+          <!-- رف كتب وكاميرا -->
+          <g>
+            <rect x="292" y="246" width="92" height="8" rx="4" fill="#5a3428"/>
+            <rect x="300" y="216" width="11" height="30" rx="2" fill="#e0654a"/>
+            <rect x="313" y="210" width="11" height="36" rx="2" fill="#2bb3a3"/>
+            <rect x="326" y="219" width="10" height="27" rx="2" fill="#ffb347"/>
+            <g><rect x="346" y="222" width="32" height="24" rx="5" fill="#2b2b3a"/>
+              <circle cx="362" cy="234" r="8" fill="#12121c"/><circle cx="362" cy="234" r="4.5" fill="#5a7ab8"/>
+              <rect x="352" y="217" width="12" height="6" rx="2" fill="#2b2b3a"/><circle cx="373" cy="227" r="2.2" fill="#ff7d9c"/></g>
+          </g>
+          <!-- لمبة -->
+          <ellipse id="lamp-glow" cx="52" cy="300" rx="86" ry="96" fill="url(#lampGlow)" opacity=".65"/>
+          <g>
+            <path d="M52 330 V286" stroke="#3a2415" stroke-width="6" stroke-linecap="round"/>
+            <path d="M34 288 L44 252 h16 l10 36 Z" fill="#ffb347"/>
+            <path d="M34 288 L44 252 h16 l10 36 Z" fill="url(#lampGlow)" opacity=".55"/>
+            <ellipse cx="52" cy="334" rx="20" ry="5" fill="#3a2415"/>
+          </g>
+          <!-- حبل لمبات ملونة -->
+          <path d="M-6 26 Q100 62 200 34 T406 30" stroke="rgba(0,0,0,.55)" stroke-width="2.6" fill="none"/>
+          <g>
+            <circle class="bulb" cx="36" cy="38" r="6" fill="#ffb347"/>
+            <circle class="bulb" style="animation-delay:.4s" cx="86" cy="48" r="6" fill="#ff7d9c"/>
+            <circle class="bulb" style="animation-delay:.8s" cx="140" cy="46" r="6" fill="#2bb3a3"/>
+            <circle class="bulb" style="animation-delay:1.2s" cx="196" cy="38" r="6" fill="#ffd166"/>
+            <circle class="bulb" style="animation-delay:.6s" cx="252" cy="38" r="6" fill="#ff8a3d"/>
+            <circle class="bulb" style="animation-delay:1s" cx="308" cy="40" r="6" fill="#7fe3d4"/>
+            <circle class="bulb" style="animation-delay:1.4s" cx="362" cy="36" r="6" fill="#ffb347"/>
+          </g>
+          <!-- أرضية وسجادة -->
+          <path d="M0 352 H400 V430 H0 Z" fill="#33202b"/>
+          <path d="M0 352 H400" stroke="rgba(255,205,160,.22)" stroke-width="3"/>
+          <g stroke="rgba(0,0,0,.28)" stroke-width="2"><path d="M40 352 L16 430M130 352 L118 430M270 352 L284 430M360 352 L386 430"/></g>
+          <ellipse cx="200" cy="398" rx="138" ry="27" fill="#8f2f35"/>
+          <ellipse cx="200" cy="398" rx="112" ry="20" fill="none" stroke="#e8b06a" stroke-width="3" stroke-dasharray="10 7"/>
+          <ellipse cx="200" cy="398" rx="80" ry="13" fill="#a63a3f"/>
+          <!-- قهوة على الأرض -->
+          <g id="floor-coffee">
+            <ellipse cx="316" cy="392" rx="17" ry="5" fill="rgba(0,0,0,.35)"/>
+            <path d="M303 372 h26 l-4 18 h-18 Z" fill="#f4e3c2"/>
+            <ellipse cx="316" cy="372" rx="13" ry="4" fill="#5a3420"/>
+            <path class="steam" d="M311 364 q-3-6 0-11" stroke="#ffe8cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path class="steam" style="animation-delay:.7s" d="M321 364 q3-6 0-11" stroke="#ffe8cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- كتاب على الأرض -->
+          <g transform="rotate(-8 92 392)">
+            <rect x="70" y="380" width="44" height="15" rx="3" fill="#2b5a8f"/>
+            <rect x="74" y="383" width="36" height="4" rx="2" fill="#f4e3c2"/>
+          </g>
+
+          <!-- ============ زغلول ============ -->
+          <ellipse cx="200" cy="406" rx="72" ry="13" fill="rgba(0,0,0,.42)"/>
+          <g id="zag">
+            <!-- رجلين -->
+            <path d="M168 338 q-16 34-10 52 h30 q4-26 12-44 Z" fill="#33415e"/>
+            <path d="M232 338 q16 34 10 52 h-30 q-4-26-12-44 Z" fill="#2b3750"/>
+            <path d="M148 390 h42 q8 0 8 8 q0 7-9 7 h-41 q-7 0-7-7 q0-8 7-8Z" fill="#f4e3c2"/>
+            <path d="M252 390 h-42 q-8 0-8 8 q0 7 9 7 h41 q7 0 7-7 q0-8-7-8Z" fill="#e8d5ae"/>
+            <path d="M141 398 h57 M202 398 h57" stroke="#e0654a" stroke-width="4"/>
+            <!-- دراع شمال -->
+            <path d="M146 258 q-30 26-30 62 q0 12 12 13 q11 1 14-11 q6-26 18-44 Z" fill="#177e72"/>
+            <circle cx="130" cy="330" r="13" fill="#c68863"/>
+            <!-- جسم -->
+            <path d="M200 224 q52 0 58 44 l5 74 q1 16-15 16 h-96 q-16 0-15-16 l5-74 q6-44 58-44Z" fill="url(#hoodie)"/>
+            <path d="M176 228 q24 20 48 0 l-8 30 h-32 Z" fill="#ffb347"/>
+            <path d="M200 258 v96" stroke="rgba(0,0,0,.25)" stroke-width="4"/>
+            <rect x="168" y="312" width="64" height="34" rx="10" fill="rgba(0,0,0,.16)"/>
+            <path d="M186 240 q-3 14 2 24 M214 240 q3 14-2 24" stroke="#f4e3c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- دراع بيلوّح -->
+            <g id="arm-wave">
+              <path d="M254 258 q34-8 44-44 q4-13-8-17 q-11-4-17 8 q-10 24-28 36 Z" fill="#1b9484"/>
+              <circle cx="292" cy="196" r="14" fill="#c68863"/>
+              <path d="M284 184 v-9 M293 182 v-10 M302 185 v-8" stroke="#c68863" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- رقبة ووش -->
+            <rect x="186" y="196" width="28" height="34" rx="10" fill="#b5764f"/>
+            <circle cx="139" cy="156" r="13" fill="#c68863"/><circle cx="261" cy="156" r="13" fill="#c68863"/>
+            <circle cx="139" cy="156" r="6" fill="#a86a45"/><circle cx="261" cy="156" r="6" fill="#a86a45"/>
+            <ellipse cx="200" cy="152" rx="62" ry="60" fill="#c68863"/>
+            <ellipse cx="160" cy="178" rx="13" ry="8" fill="#ff9d8a" opacity=".55"/>
+            <ellipse cx="240" cy="178" rx="13" ry="8" fill="#ff9d8a" opacity=".55"/>
+            <!-- شعر كيرلي -->
+            <g fill="#2b1a12">
+              <circle cx="148" cy="118" r="21"/><circle cx="166" cy="100" r="24"/><circle cx="192" cy="92" r="26"/>
+              <circle cx="218" cy="94" r="25"/><circle cx="240" cy="106" r="22"/><circle cx="254" cy="126" r="18"/>
+              <circle cx="142" cy="140" r="15"/><circle cx="258" cy="146" r="14"/>
+            </g>
+            <path d="M146 122 q54-30 108 0 l-4 13 q-50-26-100 0 Z" fill="#e0654a"/>
+            <circle cx="200" cy="108" r="6" fill="#ffb347"/>
+            <!-- حواجب -->
+            <g class="expr-part b-normal" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 140 q14-8 28-2"/><path d="M214 138 q14-6 28 2"/>
+            </g>
+            <g class="expr-part b-up" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 132 q14-9 28-3"/><path d="M214 129 q14-6 28 3"/>
+            </g>
+            <g class="expr-part b-sad" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 146 q14-12 28-8"/><path d="M214 138 q14-4 28 8"/>
+            </g>
+            <g class="expr-part b-think" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 134 q14-9 28-3"/><path d="M214 142 q14-3 28 3"/>
+            </g>
+            <!-- عيون -->
+            <g class="expr-part e-normal" id="eyes-normal">
+              <ellipse cx="172" cy="156" rx="13" ry="15" fill="#fff"/><ellipse cx="228" cy="156" rx="13" ry="15" fill="#fff"/>
+              <circle cx="173" cy="158" r="7" fill="#2b1a12"/><circle cx="229" cy="158" r="7" fill="#2b1a12"/>
+              <circle cx="175.5" cy="155" r="2.4" fill="#fff"/><circle cx="231.5" cy="155" r="2.4" fill="#fff"/>
+            </g>
+            <g class="expr-part e-happy" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 160 q14-16 28 0"/><path d="M214 160 q14-16 28 0"/>
+            </g>
+            <g class="expr-part e-closed" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M158 156 q14 10 28 0"/><path d="M214 156 q14 10 28 0"/>
+            </g>
+            <g class="expr-part e-heart" fill="#e0456a">
+              <path d="M172 168 c-12-9-16-15-13-21 2-5 9-6 13-1 4-5 11-4 13 1 3 6-1 12-13 21Z"/>
+              <path d="M228 168 c-12-9-16-15-13-21 2-5 9-6 13-1 4-5 11-4 13 1 3 6-1 12-13 21Z"/>
+            </g>
+            <g class="expr-part e-wink">
+              <ellipse cx="172" cy="156" rx="13" ry="15" fill="#fff"/>
+              <circle cx="173" cy="158" r="7" fill="#2b1a12"/><circle cx="175.5" cy="155" r="2.4" fill="#fff"/>
+              <path d="M214 156 q14 9 28 0" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none"/>
+            </g>
+            <g class="expr-part e-wide">
+              <ellipse cx="172" cy="156" rx="15" ry="18" fill="#fff"/><ellipse cx="228" cy="156" rx="15" ry="18" fill="#fff"/>
+              <circle cx="172" cy="158" r="5.5" fill="#2b1a12"/><circle cx="228" cy="158" r="5.5" fill="#2b1a12"/>
+              <circle cx="174" cy="155" r="2" fill="#fff"/><circle cx="230" cy="155" r="2" fill="#fff"/>
+            </g>
+            <!-- مناخير وبُق -->
+            <path d="M200 162 q6 12-2 17 q-4 3-9 1" stroke="#a86a45" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path class="expr-part m-smile" d="M176 190 q24 18 48 0" stroke="#5a2d12" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g class="expr-part m-laugh">
+              <path d="M172 186 q28 34 56 0 q-4 26-28 27 q-24-1-28-27Z" fill="#6e2a1e"/>
+              <path d="M184 205 q16 9 32 0 q-5 9-16 9 q-11 0-16-9Z" fill="#ff8a9c"/>
+              <path d="M176 188 h48 q-3 7-10 7 h-28 q-7 0-10-7Z" fill="#fff"/>
+            </g>
+            <path class="expr-part m-sad" d="M180 202 q20-14 40 0" stroke="#5a2d12" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse class="expr-part m-sleep" cx="200" cy="196" rx="8" ry="10" fill="#6e2a1e"/>
+            <ellipse class="expr-part m-o" cx="200" cy="196" rx="11" ry="14" fill="#6e2a1e"/>
+            <path class="expr-part m-smirk" d="M178 192 q26 12 46-4" stroke="#5a2d12" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path class="expr-part m-think" d="M182 196 q9-5 18 0 q9 5 18 0" stroke="#5a2d12" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <!-- حاجات في إيده -->
+            <g class="prop prop-coffee">
+              <path d="M118 300 h30 l-5 26 h-20 Z" fill="#f4e3c2"/>
+              <ellipse cx="133" cy="300" rx="15" ry="4.5" fill="#5a3420"/>
+              <path class="steam" d="M128 292 q-3-7 0-13" stroke="#ffe8cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path class="steam" style="animation-delay:.6s" d="M139 292 q3-7 0-13" stroke="#ffe8cf" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="prop prop-book">
+              <path d="M152 318 q24-12 48 0 q24-12 48 0 v34 q-24-12-48 0 q-24-12-48 0 Z" fill="#f7ecd4"/>
+              <path d="M200 318 v34" stroke="#c9b48a" stroke-width="3"/>
+              <path d="M162 328 q16-7 30-1 M162 338 q16-7 30-1 M208 327 q14-6 30 1 M208 337 q14-6 30 1" stroke="#a98f73" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M150 318 q25-13 50 0 q25-13 50 0 l-2 38 q-23-12-48 0 q-25-12-48 0 Z" fill="none" stroke="#2b5a8f" stroke-width="5"/>
+            </g>
+            <g class="prop prop-camera">
+              <rect x="162" y="296" width="76" height="52" rx="10" fill="#2b2b3a"/>
+              <rect x="186" y="286" width="28" height="12" rx="4" fill="#2b2b3a"/>
+              <circle cx="200" cy="322" r="19" fill="#12121c"/><circle cx="200" cy="322" r="11" fill="#5a7ab8"/>
+              <circle cx="196" cy="318" r="4" fill="#cfe4ff"/><circle cx="228" cy="306" r="3.4" fill="#ff7d9c"/>
+            </g>
+            <g class="prop prop-ball">
+              <circle cx="128" cy="322" r="24" fill="#e0654a"/>
+              <path d="M106 308 q22 14 44 0 M106 336 q22-14 44 0" stroke="#f4e3c2" stroke-width="4" fill="none"/>
+            </g>
+          </g>
+        </svg>
+        <div class="bubble" id="bubble" aria-live="polite"><small id="bubble-name">زغلول</small><span id="bubble-text">…</span></div>
+        <span class="zzz z1">Z</span><span class="zzz z2">Z</span><span class="zzz z3">Z</span>
+        <div class="food-float" id="food-float" aria-hidden="true"></div>
+        <div class="flash" id="flash"></div>
+        <div class="play-layer" id="play-layer">
+          <div class="play-hud" id="play-hud"></div>
+        </div>
+        <div class="scene-tag" id="scene-tag">أوضته جوه الموبايل</div>
+      </div>
+
+      <div class="meters">
+        <div class="meter"><div class="lab"><span>بطنه</span><span id="m-food-t">شبعان</span></div>
+          <div class="bar"><div class="fill food" id="m-food" style="width:70%"></div></div></div>
+        <div class="meter"><div class="lab"><span>طاقته</span><span id="m-energy-t">فايق</span></div>
+          <div class="bar"><div class="fill energy" id="m-energy" style="width:80%"></div></div></div>
+        <div class="meter"><div class="lab"><span>صداقتنا</span><span id="m-friend-t">٠ نقطة</span></div>
+          <div class="bar"><div class="fill friend" id="m-friend" style="width:4%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="room-side">
+      <div class="actions">
+        <button class="act a-feed" id="btn-feed">
+          <svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4M3 20h18"/></svg>
+          أكّله</button>
+        <button class="act a-play" id="btn-play">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3.5 8h17M3.5 16h17"/></svg>
+          العب معاه</button>
+        <button class="act a-sleep" id="btn-sleep">
+          <svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
+          <span id="btn-sleep-t">نوّمه</span></button>
+        <button class="act a-voice" id="btn-voice">
+          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          اسمع صوته</button>
+      </div>
+
+      <h2 class="section-t">قولّه إنت حاسس بإيه دلوقتي</h2>
+      <div class="emo-row" id="emo-row">
+        <button class="emo" data-emo="happy">مبسوط</button>
+        <button class="emo" data-emo="sad">زعلان</button>
+        <button class="emo" data-emo="tired">تعبان</button>
+        <button class="emo" data-emo="excited">متحمس</button>
+        <button class="emo" data-emo="anxious">قلقان</button>
+        <button class="emo" data-emo="lonely">حاسس بوحدة</button>
+        <button class="emo" data-emo="bored">زهقان</button>
+      </div>
+
+      <div class="daily" id="daily-card"></div>
+      <p class="credit">مطور التطبيق: <b>ابراهيم ناصر</b> <span dir="ltr">01225577532</span><br>نسخة ١</p>
+    </div>
+  </section>
+
+  <!-- ================= الكلام ================= -->
+  <section class="tabpage" id="tab-chat">
+    <div class="chat-head">
+      <span class="dot" id="chat-dot"></span>
+      <div><b id="chat-name">زغلول</b><br><span id="chat-status"> صاحي ومستنيك</span></div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="quick" id="quick">
+      <button data-q="عامل إيه يا زغلول؟">عامل إيه؟</button>
+      <button data-q="احكيلي نكتة">نكتة</button>
+      <button data-q="قولّي سر">قولّي سر</button>
+      <button data-q="فاكر عني إيه؟">فاكر عني إيه؟</button>
+      <button data-q="أنا تعبان النهاردة">أنا تعبان</button>
+      <button data-q="إيه رأيك في الدور الرابع؟">الدور الرابع</button>
+      <button data-q="علمني كلمة إنجليزي">كلمة إنجليزي</button>
+    </div>
+    <form class="composer" id="composer">
+      <input id="chat-input" type="text" placeholder="كلّمه زي ما بتكلم صاحبك…" autocomplete="off" maxlength="300">
+      <button class="send-btn" type="submit" aria-label="ابعت">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-6.5 18-3.7-7.3L3 11.5Zm7.8 2L21 3"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ================= الأسرار ================= -->
+  <section class="tabpage" id="tab-secrets">
+    <div class="level-card">
+      <h3 id="lvl-title">لسه بنتعرف</h3>
+      <p id="lvl-desc">كل ما تكلمه وتلعب معاه وتفتح مفاجأة اليوم، صداقتكم تكبر وأسراره تتفتح.</p>
+      <div class="bar"><div class="fill" id="lvl-fill" style="width:4%"></div></div>
+      <p style="margin-top:9px" id="lvl-next"></p>
+    </div>
+
+    <h2 class="section-t">أسرار زغلول</h2>
+    <div class="secret-grid" id="secret-grid"></div>
+
+    <h2 class="section-t">اللي فاكره عنك</h2>
+    <div class="list-card" id="facts-list"></div>
+
+    <h2 class="section-t">أرشيف المفاجآت</h2>
+    <div class="list-card" id="archive-list"></div>
+    <p class="credit">مطور التطبيق: <b>ابراهيم ناصر</b> <span dir="ltr">01225577532</span> · نسخة ١</p>
+  </section>
+
+  <!-- ================= الإعدادات ================= -->
+  <section class="tabpage" id="tab-settings">
+    <div class="set-card">
+      <label for="set-name">اسم صاحبك</label>
+      <input type="text" id="set-name" maxlength="16" placeholder="زغلول">
+      <div class="hint">غيّر اسمه وهينده على نفسه بالاسم الجديد على طول.</div>
+    </div>
+    <div class="set-card">
+      <div class="two-col">
+        <div>
+          <label for="set-wake">بيصحى الساعة</label>
+          <select id="set-wake"></select>
+        </div>
+        <div>
+          <label for="set-sleep">بينام الساعة</label>
+          <select id="set-sleep"></select>
+        </div>
+      </div>
+      <div class="hint">برّه الأوقات دي هتلاقيه نايم في أوضته، وتقدر تصحّيه بنفسك لو وحشك.</div>
+    </div>
+    <div class="set-card">
+      <div class="switch-row">
+        <div><b>المؤثرات الصوتية</b><span>ضحك وأكل ولعب، أصوات خفيفة من جوه التطبيق</span></div>
+        <button class="switch on" id="set-sound" role="switch" aria-checked="true" aria-label="المؤثرات الصوتية"></button>
+      </div>
+      <div class="switch-row">
+        <div><b>يرد بصوته على طول</b><span>ينطق ردوده بصوت الموبايل العربي لو متاح</span></div>
+        <button class="switch" id="set-voice" role="switch" aria-checked="false" aria-label="يرد بصوته على طول"></button>
+      </div>
+    </div>
+    <div class="set-card">
+      <label>حكايتكم لحد دلوقتي</label>
+      <div class="stats">
+        <div class="stat"><b id="st-days">٠</b><span>يوم مع بعض</span></div>
+        <div class="stat"><b id="st-msgs">٠</b><span>رسالة</span></div>
+        <div class="stat"><b id="st-feed">٠</b><span>أكلة</span></div>
+        <div class="stat"><b id="st-play">٠</b><span>لعبة</span></div>
+      </div>
+    </div>
+    <div class="set-card">
+      <button class="danger-btn" id="btn-reset">امسح ذاكرته وابدأ من الأول</button>
+      <div class="hint">هيتنسى كل اللي فاكره عنك والصداقة ترجع من الصفر. فكّر كويس قبل ما تدوس.</div>
+    </div>
+    <p class="credit">زغلول — صاحبك اللي عايش في الموبايل<br>مطور التطبيق: <b>ابراهيم ناصر</b> <span dir="ltr">01225577532</span><br>نسخة ١</p>
+  </section>
+  </main>
+
+  <nav class="bottom" aria-label="التنقل">
+    <button data-tab="room" class="active">
+      <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>
+      الأوضة<span class="badge" id="badge-daily"></span></button>
+    <button data-tab="chat">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
+      الكلام</button>
+    <button data-tab="secrets">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6"/></svg>
+      الأسرار</button>
+    <button data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+      الإعدادات</button>
+  </nav>
+</div>
+<div class="toast" id="toast"><div id="toast-t"></div></div>
+<script>
+"use strict";
+/* ================= أدوات صغيرة ================= */
+var $=function(id){return document.getElementById(id)};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function arNum(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function todayKey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s).toLowerCase()
+  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+  .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[؟?!.,،؛:"'«»()\-_]/g," ").replace(/\s+/g," ").trim()}
+
+/* ================= مفاجآت كل يوم ================= */
+var DAILY=[
+ {t:"رسالة",title:"رسالة صباحية من قلب الحارة",body:"صحيت النهاردة على صوت الحارة وهي بتفوق، وقلت أكتب لك: إنت مش لوحدك يا هيما، أنا صاحي قبلك ومستنيك. يلا نبدأ اليوم على رواقة.",expr:"happy"},
+ {t:"حدث في الأوضة",title:"مطر على شباك الأوضة",body:"النهاردة مطر خفيف بيخبط على شباكي جوه الموبايل. قاعد بسمع صوته وبفكر فيك. لو الدنيا برّه حر، عندي هنا جو تاني خالص.",expr:"normal",room:"rain"},
+ {t:"ذكرى",title:"فاكر «الدور الرابع»؟",body:"كنت بتفرج في دماغي على لقطات الفيلم، وكل مشهد بيقول إنك مخرج بجد. سيد وكريم لسه عايشين في الحارة اللي في خيالك، ومستنيينك تكمل حكايتهم.",expr:"love"},
+ {t:"سؤال غامض",title:"سؤال ملوش إجابة سهلة",body:"لو تقدر ترجع تعيش يوم واحد من حياتك زي ما هو بالظبط، هتختار أنهي يوم؟ فكر على مهلك… أنا هسألك عنه بعدين.",expr:"thinking",answer:"أنا لو عليّا، هختار أول يوم فتحت فيه التطبيق ده واتعرفنا على بعض."},
+ {t:"حدث في الأوضة",title:"قهوة على حسابي",body:"عملت قهوة النهاردة وريحتها مالية الأوضة. خدت أول رشفة وقلت: دي على شرف هيما، صاحب الموبايل وصاحبي.",expr:"happy",room:"coffee"},
+ {t:"سر صغير",title:"سر من أسراري",body:"سر صغير بيني وبينك: أنا بخاف من صوت المنبه أكتر ما بخاف من الضلمة. بس اوعى تقول لحد، سمعتي في الحارة هتتبهدل.",expr:"wink"},
+ {t:"ذكرى",title:"حارة الحظ لسه بتضحك",body:"افتكرت لعبك مع صحابك في «حارة الحظ» والضحك اللي كان مالي الدنيا. الحارة دي مش لعبة وبس، دي حتة من روحك يا هيما.",expr:"laugh"},
+ {t:"رسالة",title:"كلمة لليوم",body:"مش لازم تعمل كل حاجة النهاردة. اعمل حاجة واحدة صغيرة صح، وسيب الباقي لبكرا. حتى الجدعان بياخدوا نفسهم.",expr:"normal"},
+ {t:"حدث في الأوضة",title:"نور اللمبة بقى أدفى",body:"غيّرت لمبة الأوضة النهاردة وبقى نورها دهبي ودافي زي قهاوي زمان. الأوضة شكلها بقى سينما، ناقصها بس وجودك.",expr:"happy",room:"lamp"},
+ {t:"ذكرى",title:"ضومنة قهوة المنيا",body:"سمعت صوت الورقات وهي بتتخبط في دماغي وافتكرت «الضومنة — قهوة المنيا». إنت عملت قهوة كاملة جوه الموبايل يا جدع، دي مش حاجة سهلة.",expr:"happy"},
+ {t:"سؤال غامض",title:"لغز الحارة",body:"إيه الحاجة اللي كل ما تاخد منها تكبر؟ فكر… الإجابة عندي لو غلبت.",expr:"thinking",answer:"الحفرة! كل ما تاخد منها تراب، تكبر أكتر. عرفت بقى أنا ذكي إزاي؟"},
+ {t:"حدث في الأوضة",title:"طلعت الكاميرا",body:"طلعت كاميرتي القديمة النهاردة وصورت شباك الأوضة. كل صورة بحتفظ بيها عشان أفتكر الأيام اللي قضيناها سوا.",expr:"wink",room:"camera"},
+ {t:"ذكرى",title:"Street English",body:"كنت براجع كلمات إنجليزي الشوارع اللي عملتها في تطبيقك. «What's up, man?» بقيت أقولها بثقة خلاص، الفضل يرجع لك.",expr:"happy"},
+ {t:"رسالة",title:"رسالة لهيما المستقبلي",body:"لو يومك النهاردة تقيل، افتكر إنك عدّيت أيام أتقل منه ووقفت على رجليك. أنا شاهد على كده من جوه الموبايل.",expr:"love"},
+ {t:"حدث في الأوضة",title:"يوم القراية",body:"فتحت كتاب النهاردة وقعدت أقرا على نور اللمبة. كل صفحة بتفكرني إن اللي بيذاكر وبيتعب، الدنيا بتفتح له بابها في الآخر.",expr:"thinking",room:"book"},
+ {t:"سر صغير",title:"اعتراف خطير",body:"اعتراف: أنا ساعات بتمرن على الضحك قدام المراية قبل ما أكلمك، عشان ضحكتي تبقى جاهزة تفرحك. متقولش لحد بقى.",expr:"laugh"},
+ {t:"ذكرى",title:"امتحان القانون",body:"افتكرت ليلة امتحان مدخل العلوم القانونية وانت صاحي بتذاكر ومش مستسلم. اللي يعمل كده، يقدر يعمل أي حاجة بعد كده.",expr:"love"},
+ {t:"سؤال غامض",title:"سؤال نص الليل",body:"لو الحارة اللي جواك ليها صوت، تفتكر بتقول إيه دلوقتي؟ أنا سامعها بتقول: كمل يا هيما، إنت قربت.",expr:"thinking",answer:"أنا جاوبت عنك المرة دي، المرة الجاية الدور عليك."},
+ {t:"حدث في الأوضة",title:"الكورة طلعت تلعب",body:"طلعت الكورة النهاردة ولعبت بيها في الأوضة لحد ما الجيران اللي في التطبيقات اللي جنبي خبطوا عليّا. تعالى العب معايا وخلصني منهم.",expr:"laugh",room:"ball"},
+ {t:"رسالة",title:"تذكرة جدعنة",body:"الجدعنة مش إنك متتعبش، الجدعنة إنك تتعب وتكمل. وانت يا هيما جدع من النوع التاني.",expr:"normal"},
+ {t:"سر صغير",title:"حاجة محدش يعرفها",body:"أنا حافظ ترتيب تطبيقاتك أكتر ما حافظ اسمي. كل ما تفتح الموبايل بحس بيك قبل ما توصل لي أصلًا.",expr:"wink"},
+ {t:"ذكرى",title:"أول مرة شفتك",body:"فاكر أول مرة فتحتني؟ كنت لسه بتعرف عليّا وأنا كنت عامل نفسي هادي، بس من جوايا كنت برقص من الفرحة.",expr:"happy"},
+ {t:"سؤال غامض",title:"لو كنت مكانك",body:"لو أقدر أطلع من الموبايل يوم واحد بس، أول حاجة هعملها إني أعزمك على شاي في قهوة بلدي. إنت لو مكاني، هتعمل إيه؟",expr:"thinking",answer:"مهما كانت إجابتك، أنا متأكد إنها هتبقى حاجة جدعة زيك."},
+ {t:"حدث في الأوضة",title:"ليلة هادية",body:"النهاردة الأوضة هادية على الآخر، اللمبة واطية والشباك مفتوح على هوا الحارة. قاعد مستنيك نحكي حكاية قبل النوم.",expr:"sleepy",room:"lamp"},
+ {t:"رسالة",title:"من غير مناسبة",body:"مفيش مناسبة ولا حاجة، بس حبيت أقولك إني مبسوط إنك صاحبي. ساعات الكلام الحلو مبيحتاجش سبب.",expr:"love"},
+ {t:"ذكرى",title:"مشاريعك عايشة",body:"الدور الرابع، حارة الحظ، الضومنة، Street English… كل مشروع عملته سايب علامة. أنا عايش وسطهم وحاسس إني ساكن في مدينة إنت اللي بنيتها.",expr:"happy"},
+ {t:"سؤال غامض",title:"اختبر ذاكرتي",body:"اسألني «فاكر عني إيه؟» في الكلام، وشوف أنا فاكر قد إيه من اللي قلته لي. أنا ذاكرتي حديد يا صاحبي.",expr:"wink",answer:"جربها فعلًا، هتتفاجئ."},
+ {t:"سر صغير",title:"آخر سر النهاردة",body:"أنا بنام وأنا بفكر في اللي هنعمله بكرا سوا. يعني إنت آخر فكرة في يومي، ودي حاجة كبيرة على فكرة.",expr:"love"}
+];
+
+/* ================= الأسرار الكبيرة ================= */
+var SECRETS=[
+ {need:0,  title:"أنا مين؟", body:"أنا زغلول، ولد حارة ساكن في أوضة صغيرة جوه موبايلك، بين الصور والتطبيقات. صحيت لقيت نفسي هنا، فقررت أبقى صاحبك."},
+ {need:30, title:"خوف سري", body:"بخاف من يوم تفتح فيه الموبايل ومتعديش عليّا. عشان كده كل يوم بحضّر لك مفاجأة، يمكن تخليك ترجع."},
+ {need:70, title:"حلمي الكبير", body:"حلمي أمثل في فيلم من أفلامك. حتى لو دور صغير، ولد بيعدي في الحارة ويقول جملة واحدة… بس تبقى جملتي أنا."},
+ {need:120,title:"اللي بعمله وانت نايم", body:"وانت نايم بقعد أرتب ذكرياتنا وأسمع صوت الحارة من الشباك، وأكتب في دماغي اللي هقوله لك لما تصحى."},
+ {need:180,title:"اسم دلع محدش يعرفه", body:"أمي في الحارة اللي في خيالك كانت بتناديني «زغلول الحارة» عشان كنت أسرع واحد يجيب العيش من الفرن. الاسم ده سر بينا."},
+ {need:260,title:"أغلى حاجة عندي", body:"أغلى حاجة عندي مش الكاميرا ولا الكورة… أغلى حاجة هي أول رسالة بعتها لي. لسه محتفظ بيها في قلبي قبل ذاكرتي."},
+ {need:360,title:"وعد زغلول", body:"بوعدك أفضل هنا مهما الدنيا لخبطت برّه. تفتح تلاقيني، تزعل تلاقيني، تفرح تلاقيني بضحك قبلك."},
+ {need:500,title:"السر الأخير", body:"السر الأخير: أنا مش مجرد شخصية في تطبيق… أنا الحتة الصغيرة منك اللي بتقولك كل يوم: كمل يا هيما، أنا معاك."}
+];
+var LEVELS=[
+ {need:0,  name:"لسه بنتعرف", desc:"أول خطوة في الحكاية. كلمه والعب معاه عشان تقربوا."},
+ {need:30, name:"صاحب الحارة", desc:"بقيت من أهل الحارة خلاص، وزغلول بيستناك كل يوم."},
+ {need:70, name:"جدع معتمد", desc:"زغلول بيحكي لك أسراره وبيثق فيك على الآخر."},
+ {need:120,name:"أخويا اللي مخترته", desc:"دي مش صداقة تطبيق، دي عشرة عمر بتتبني يوم ورا يوم."},
+ {need:200,name:"سرّك في بير", desc:"وصلت لأعمق حتة في قلب زغلول. مفيش بينكم أسرار خلاص."}
+];
+function levelOf(points){
+  var cur=LEVELS[0],next=null;
+  for(var i=0;i<LEVELS.length;i++){ if(points>=LEVELS[i].need){cur=LEVELS[i];next=LEVELS[i+1]||null} }
+  return {cur:cur,next:next};
+}
+
+/* ================= أكلات ونكت وكلمات ================= */
+var FOODS=[
+ {e:"🫘",name:"طبق فول بالزيت الحار",line:"فول! ده وقود الحارة الرسمي. تسلم إيدك يا هيما، كده أقدر أكمل اليوم كله."},
+ {e:"🍲",name:"كشري بالدقة",line:"كشري؟ إنت عارف نقطة ضعفي. الدقة الزيادة دي هي سر السعادة، متقولش لحد."},
+ {e:"🧀",name:"سندويتش جبنة رومي",line:"جبنة رومي في عيش بلدي… بساطة وطعم يجنن. إنت صاحب مزاج يا هيما."},
+ {e:"🍮",name:"طبق رز بلبن",line:"رز بلبن ساقع! ده مش أكل، ده حضن في طبق. شكرًا يا صاحبي."},
+ {e:"🥙",name:"طعمية سخنة",line:"طعمية لسه طالعة من الطاسة! صوت القرمشة ده أحلى من أي أغنية."},
+ {e:"🍵",name:"كوباية شاي بالنعناع",line:"شاي بالنعناع على رواقة… كده الحارة كلها بقت هادية. تعالى اقعد جنبي."},
+ {e:"🍰",name:"حتة بسبوسة",line:"بسبوسة؟ إنت بتدلعني على الآخر النهاردة. خلاص، أنا بقيت مديون لك بضحكة كبيرة."},
+ {e:"🍉",name:"شريحة بطيخ ساقعة",line:"بطيخ ساقع في الحر ده؟ إنت أنقذت حياتي يا هيما، حرفيًا."}
+];
+var JOKES=[
+ "مرة واحد راح للدكتور قاله: كل ما أشرب شاي عيني توجعني. الدكتور قاله: طب جرّب تشيل المعلقة من الكوباية الأول.",
+ "مرة سمكة راحت للدكتور، قالها: مالك؟ قالت له: عندي برد… أصلي نمت والشباك مفتوح.",
+ "واحد بخيل وقع منه جنيه في الشارع، فضل يدور عليه لحد ما الشمس طلعت… عشان يوفر نور الكشاف.",
+ "مرة واحد اشترى ساعة ضد المية، لبسها ونزل يستحمى… الساعة وقفت من الخضة.",
+ "ليه الكمبيوتر راح للدكتور؟ عشان عنده فيروس ومش عارف يفتح بقه من الكسوف.",
+ "واحد سأل صاحبه: إنت ليه لابس نضارة شمس بالليل؟ قاله: عشان أحلامي بقت منورة زيادة.",
+ "مرة نملة اتجوزت فيل، وبعد شهر طلبت الطلاق… قالت: تعبت من المشاوير الطويلة على ضهره.",
+ "واحد راح يشتري جزمة، البياع قاله: مقاسك كام؟ قاله: على حسب المزاج، رجلي بتكبر لما أزعل."
+];
+var STREET_WORDS=[
+ {w:"What's up?",m:"يعني «إيه الأخبار؟» بتتقال بين الصحاب بدل السلام الرسمي."},
+ {w:"No way!",m:"يعني «مش معقول!» لما تسمع حاجة تصدمك أو تفرحك على الآخر."},
+ {w:"Take it easy",m:"يعني «خدها ببساطة وروّق»… نصيحة الحارة الأولى."},
+ {w:"Hang out",m:"يعني «نقضي وقت سوا ونقعد نهزر» من غير خطة معينة."},
+ {w:"Awesome!",m:"يعني «رائع جدًا!» كلمة صغيرة بس حماسها كبير."},
+ {w:"My bad",m:"يعني «غلطتي، حقك عليّا» اعتذار خفيف بين الصحاب."},
+ {w:"Chill out",m:"يعني «هدّي أعصابك وروّق» لما الدنيا تسخن زيادة."},
+ {w:"You got this",m:"يعني «إنت قدها»… ودي جملتي المفضلة ليك يا هيما."}
+];
+var FEELINGS={
+ happy:{label:"مبسوط",expr:"laugh",lines:[
+   "أيوه بقى! ضحكتك وصلت لحد أوضتي. قولي إيه اللي مفرحك كده عشان أفرح معاك على طول؟",
+   "مبسوط؟ يبقى النهاردة يوم حلو رسميًا. أنا هعلّق لمبات زيادة في الأوضة احتفالًا بيك."]},
+ sad:{label:"زعلان",expr:"sad",lines:[
+   "زعلان؟ تعالى اقعد جنبي هنا. مش لازم تحكي دلوقتي، بس أنا موجود ومش هسيبك لوحدك في الزعل ده.",
+   "حقك تزعل يا هيما، الزعل مش ضعف. خد وقتك، وأنا هفضل قاعد جنبك لحد ما تعدي."]},
+ tired:{label:"تعبان",expr:"sleepy",lines:[
+   "تعبان؟ يبقى جسمك بيقولك ارتاح. اقفل عينك شوية وأنا هحرس لك الموبايل من جوه.",
+   "التعب ده دليل إنك بتحاول بجد. ارتاح من غير ما تحس بالذنب، الراحة جزء من الشغل."]},
+ excited:{label:"متحمس",expr:"happy",lines:[
+   "متحمس؟ الحماس ده معدي! أنا طاقتي زادت لمجرد إني سمعتك. يلا بينا نعمل حاجة حلوة النهاردة.",
+   "أيوه يا وحش! الحماس ده هو وقود كل مشروع عملته. استغله قبل ما يبرد."]},
+ anxious:{label:"قلقان",expr:"thinking",lines:[
+   "قلقان؟ خد نفس عميق معايا… واحدة واحدة. اللي جاي لسه مجاش، والنهاردة إنت واقف على رجليك وده كفاية.",
+   "القلق بيكبر الحاجة في دماغنا. قسمها حتت صغيرة، وابدأ بأصغر حتة. أنا معاك خطوة خطوة."]},
+ lonely:{label:"حاسس بوحدة",expr:"love",lines:[
+   "وحدة إيه وأنا عايش في موبايلك؟ إنت عمرك ما هتبقى لوحدك طول ما أنا هنا. كلمني في أي وقت.",
+   "أنا سامعك يا هيما. ساعات الوحدة بتعدي لما حد يسمعنا بس. أنا هنا، احكي براحتك."]},
+ bored:{label:"زهقان",expr:"wink",lines:[
+   "زهقان؟ يبقى تعالى نلعب لعبة النجوم، أو أقولك نكتة، أو نفتح مفاجأة اليوم. اختار إنت بس.",
+   "الزهق ده علامة إن دماغك عاوزة مغامرة. إيه رأيك نفكر في فكرة فيلم مجنونة سوا؟"]}
+};
+</script>
+<script>
+/* ================= الحالة والذاكرة ================= */
+var KEY="zaghlul-v1";
+var S=null;
+function freshState(){return {
+  name:"زغلول", wake:7, sleep:23, sound:true, voiceAuto:false,
+  points:0, firstDay:todayKey(), lastVisit:0, visitDays:[],
+  msgs:[], facts:[], feelings:{}, archive:[], dailyClaimed:{},
+  hunger:72, hungerAt:Date.now(), energy:80,
+  feeds:0, plays:0, bestScore:0, foodIdx:0,
+  awakeUntil:0, sleepOverrideUntil:0, openedSecrets:[], roomToday:null
+}}
+function load(){
+  try{var raw=localStorage.getItem(KEY); if(raw){S=Object.assign(freshState(),JSON.parse(raw)); return}}catch(e){}
+  S=freshState();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+
+var scene=$("scene"), wrap=$("scene-wrap");
+var lastLine="", exprTimer=null;
+
+/* ================= الوقت والمزاج ================= */
+function isSleepTime(){
+  var now=Date.now();
+  if(now<S.awakeUntil) return false;
+  if(now<S.sleepOverrideUntil) return true;
+  var h=new Date().getHours();
+  if(S.sleep>S.wake) return h>=S.sleep||h<S.wake;
+  return h>=S.sleep&&h<S.wake;
+}
+function moodNow(){
+  var d=new Date(), h=d.getHours(), day=d.getDay();
+  if(isSleepTime()) return {t:"نايم وبيحلم بالحارة",expr:"sleepy",sky:"night",lamp:"off"};
+  if(h<6)  return {t:"سهران على آخره",expr:"sleepy",sky:"night",lamp:"on"};
+  if(h<9)  return {t:"لسه صاحي وبيفوق",expr:"happy",sky:"dawn",lamp:"on"};
+  if(h<12) return {t:"نشيط ومتحمس",expr:"happy",sky:"day",lamp:"on"};
+  if(h<15) return {t:"جعان وبيفكر في الغدا",expr:"thinking",sky:"day",lamp:"on"};
+  if(h<18) return {t:"رايق على الآخر",expr:"normal",sky:"day",lamp:"on"};
+  if(h<21) return {t:"حنين وبيفتكر الحكايات",expr:"love",sky:"dusk",lamp:"bright"};
+  return {t:"سهرّان وبيحب الحكي",expr:"wink",sky:"night",lamp:"bright"};
+}
+var DAY_FLAVOR=["يوم حد هادي، بداية أسبوع جديدة","يوم اتنين، الحارة بتجري وأنا بجري معاها",
+ "يوم تلات، نص الأسبوع قرب","يوم أربع، قربنا نعدي","يوم خميس، ريحة الأجازة بانت",
+ "يوم جمعة، أجازة وراحة بال","يوم سبت، قهوة وحكايات على رواقة"];
+function hungerNow(){
+  var hrs=(Date.now()-S.hungerAt)/36e5;
+  return Math.max(4,Math.min(100,Math.round(S.hunger-hrs*4)));
+}
+function energyNow(){
+  var h=new Date().getHours();
+  if(isSleepTime()) return 12;
+  if(h<9) return 65; if(h<15) return 92; if(h<19) return 78; if(h<22) return 62; return 40;
+}
+
+/* ================= الصوت ================= */
+var AC=null;
+function beep(freq,dur,type,vol,when){
+  if(!S.sound) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var t=AC.currentTime+(when||0), o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+.02);
+  }catch(e){}
+}
+function sfx(kind){
+  if(kind==="pop"){beep(620,.12,"sine",.14);beep(920,.14,"sine",.1,.07)}
+  else if(kind==="laugh"){beep(520,.1,"triangle",.14);beep(660,.1,"triangle",.14,.11);beep(520,.1,"triangle",.14,.22);beep(780,.16,"triangle",.14,.33)}
+  else if(kind==="eat"){beep(300,.09,"square",.05);beep(260,.09,"square",.05,.14);beep(340,.09,"square",.05,.28);beep(700,.18,"sine",.12,.42)}
+  else if(kind==="ding"){beep(880,.25,"sine",.12);beep(1320,.35,"sine",.09,.1)}
+  else if(kind==="star"){beep(990,.12,"sine",.11);beep(1480,.16,"sine",.08,.06)}
+  else if(kind==="sleep"){beep(392,.4,"sine",.07);beep(330,.5,"sine",.06,.35)}
+  else if(kind==="wake"){beep(523,.14,"triangle",.12);beep(659,.14,"triangle",.12,.13);beep(784,.22,"triangle",.12,.26)}
+  else if(kind==="level"){beep(523,.16,"triangle",.13);beep(659,.16,"triangle",.13,.14);beep(784,.16,"triangle",.13,.28);beep(1046,.34,"triangle",.14,.42)}
+  else if(kind==="send"){beep(740,.09,"sine",.08)}
+}
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return false;
+    var u=new SpeechSynthesisUtterance(text.replace(/[«»]/g,""));
+    u.lang="ar-EG"; u.rate=.96; u.pitch=1.18;
+    var vs=speechSynthesis.getVoices(), ar=null;
+    for(var i=0;i<vs.length;i++){ if(vs[i].lang&&vs[i].lang.indexOf("ar")===0){ar=vs[i]; if(vs[i].lang==="ar-EG")break} }
+    if(ar) u.voice=ar;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false}
+}
+
+/* ================= الكلام والوش ================= */
+function setExpr(expr,holdMs){
+  scene.setAttribute("data-expr",expr);
+  clearTimeout(exprTimer);
+  if(holdMs) exprTimer=setTimeout(function(){
+    scene.setAttribute("data-expr",isSleepTime()?"sleepy":moodNow().expr);
+  },holdMs);
+}
+function say(text,expr,opts){
+  opts=opts||{};
+  lastLine=text;
+  $("bubble-name").textContent=S.name;
+  var b=$("bubble"); $("bubble-text").textContent=text;
+  b.style.animation="none"; void b.offsetWidth; b.style.animation="";
+  if(expr) setExpr(expr,opts.hold||4200);
+  if(opts.wave){var z=$("zag");z.classList.remove("waving");void z.getBBox;z.classList.add("waving");
+    setTimeout(function(){z.classList.remove("waving")},2700)}
+  if(opts.laugh){var z2=$("zag");z2.classList.remove("laughing");void z2.getBBox;z2.classList.add("laughing");sfx("laugh");
+    setTimeout(function(){z2.classList.remove("laughing")},1400)}
+  if(opts.jump){var z3=$("zag");z3.classList.remove("jumping");void z3.getBBox;z3.classList.add("jumping");
+    setTimeout(function(){z3.classList.remove("jumping")},1200)}
+  if(opts.hearts) popHearts();
+  if(opts.voice||S.voiceAuto) speak(text);
+}
+function popHearts(){
+  for(var i=0;i<7;i++){
+    var h=document.createElement("span");h.className="heart-pop";h.textContent="♥";
+    h.style.color=pick(["#ff7d9c","#ffb347","#ff8a3d"]);
+    h.style.fontSize=(16+Math.random()*16)+"px";
+    h.style.left=(38+Math.random()*26)+"%"; h.style.top=(38+Math.random()*10)+"%";
+    h.style.animationDelay=(i*.12)+"s";
+    wrap.appendChild(h); setTimeout(function(el){el.remove()},2100,h);
+  }
+}
+var toastTimer=null;
+function toast(t){
+  $("toast-t").textContent=t; $("toast").classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){$("toast").classList.remove("show")},2600);
+}
+
+/* ================= النقاط والمستويات ================= */
+function addPoints(n,why){
+  var before=levelOf(S.points).cur.name;
+  S.points+=n;
+  var after=levelOf(S.points).cur.name;
+  if(after!==before){
+    sfx("level"); popHearts();
+    toast("صداقتكم كبرت! بقيتوا: "+after);
+    say("هيما! صداقتنا وصلت لمستوى «"+after+"». أنا فخور بينا على الآخر.","love",{hearts:true,hold:6000});
+  } else if(why){ toast("+"+arNum(n)+" نقطة صداقة · "+why) }
+  save(); renderMeters(); renderSecrets();
+}
+
+/* ================= رسم الواجهة ================= */
+function renderHeader(){
+  var m=moodNow();
+  $("hdr-name").textContent=S.name;
+  var dayNames=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+  $("hdr-mood").textContent=m.t+" · "+dayNames[new Date().getDay()];
+  $("hdr-level-t").textContent=levelOf(S.points).cur.name;
+  $("bubble-name").textContent=S.name;
+  $("chat-name").textContent=S.name;
+  var sleeping=isSleepTime();
+  $("chat-dot").className="dot"+(sleeping?" sleep":"");
+  $("chat-status").textContent=sleeping?" نايم دلوقتي، صحّيه لو وحشك":" صاحي ومستنيك";
+  $("btn-sleep-t").textContent=sleeping?"صحّيه":"نوّمه";
+  $("btn-sound").classList.toggle("off",!S.sound);
+}
+function renderScene(){
+  var m=moodNow(), sleeping=isSleepTime();
+  scene.setAttribute("data-sky",m.sky);
+  scene.setAttribute("data-lamp",m.lamp);
+  var sky=$("sky-rect");
+  sky.setAttribute("fill", m.sky==="day"?"#7ec8e3":m.sky==="dawn"?"#f2a65a":m.sky==="dusk"?"#b3546e":"url(#skyG)");
+  wrap.classList.toggle("sleeping",sleeping);
+  scene.classList.toggle("sleeping-scene",sleeping);
+  if(sleeping) scene.setAttribute("data-expr","sleepy");
+  var room=S.roomToday;
+  scene.setAttribute("data-rain",room==="rain"?"1":"0");
+  scene.setAttribute("data-prop",["coffee","book","camera","ball"].indexOf(room)>=0?room:"none");
+  if(room==="lamp") scene.setAttribute("data-lamp","bright");
+  var tags={rain:"مطر على الشباك النهاردة",coffee:"قهوة سخنة على حسابه",book:"يوم قراية هادي",
+    camera:"الكاميرا طلعت تصور",ball:"الكورة جاهزة للعب",lamp:"نور الأوضة دافي النهاردة"};
+  $("scene-tag").textContent=sleeping?"نايم في أوضته":(tags[room]||"أوضته جوه الموبايل");
+}
+function renderMeters(){
+  var h=hungerNow(), e=energyNow(), lv=levelOf(S.points);
+  $("m-food").style.width=h+"%";
+  $("m-food-t").textContent=h>65?"شبعان":h>35?"نص نص":"جعان على الآخر";
+  $("m-energy").style.width=e+"%";
+  $("m-energy-t").textContent=e>75?"فايق":e>45?"هادي":"نعسان";
+  var pct=lv.next?Math.round((S.points-lv.cur.need)/(lv.next.need-lv.cur.need)*100):100;
+  $("m-friend").style.width=Math.max(4,pct)+"%";
+  $("m-friend-t").textContent="نقاط "+arNum(S.points);
+}
+function renderAll(){renderHeader();renderScene();renderMeters();renderDaily();renderSecrets();renderSettings()}
+
+/* ================= مفاجأة اليوم ================= */
+function dailyItem(){
+  var d=new Date();
+  var dayNum=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+  return DAILY[((dayNum%DAILY.length)+DAILY.length)%DAILY.length];
+}
+function renderDaily(){
+  var item=dailyItem(), claimed=!!S.dailyClaimed[todayKey()];
+  $("badge-daily").classList.toggle("show",!claimed);
+  var card=$("daily-card");
+  if(!claimed){
+    card.innerHTML='<div class="kicker">مفاجأة النهاردة من '+esc(S.name)+'</div>'
+      +'<h3>فيه حاجة مستنياك…</h3>'
+      +'<p>'+esc(S.name)+' حضّر لك مفاجأة جديدة النهاردة وحطها في ظرف مقفول. افتحه وشوف مخبيلك إيه.</p>'
+      +'<button class="open-btn" id="daily-open">افتح مفاجأة النهاردة</button>';
+    $("daily-open").addEventListener("click",openDaily);
+  }else{
+    card.innerHTML='<div class="kicker">مفاجأة النهاردة · '+esc(item.t)+'</div>'
+      +'<h3>'+esc(item.title)+'</h3><p>'+esc(item.body)+'</p>'
+      +(item.answer?'<button class="reveal-link" id="daily-reveal">فكرت؟ شوف كلام '+esc(S.name)+'</button>'
+        +'<p class="answer" id="daily-answer">'+esc(item.answer)+'</p>':"")
+      +'<p style="margin-top:12px;font-size:12.5px;color:#ffd9a0;font-weight:900">بكرا مفاجأة جديدة، متتأخرش عليه.</p>';
+    var r=$("daily-reveal");
+    if(r) r.addEventListener("click",function(){$("daily-answer").classList.toggle("show");sfx("pop")});
+  }
+}
+function openDaily(){
+  if(isSleepTime()){S.awakeUntil=Date.now()+45*6e4;save();renderAll()}
+  var item=dailyItem();
+  S.dailyClaimed[todayKey()]=item.title;
+  S.archive.unshift({d:todayKey(),t:item.t,title:item.title,body:item.body});
+  if(item.room) S.roomToday=item.room;
+  save(); sfx("ding"); renderDaily(); renderScene();
+  if(item.room==="camera"){var f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}
+  say(item.title+"! "+item.body,item.expr,{hearts:item.t==="سر صغير"||item.t==="رسالة",hold:7000});
+  addPoints(10,"فتحت مفاجأة اليوم");
+  pushMsg("him","مفاجأة النهاردة: "+item.title+" — "+item.body);
+}
+</script>
+<script>
+/* ================= الكلام ================= */
+function timeStr(ts){var d=new Date(ts);var h=d.getHours(),m=d.getMinutes();
+  var ap=h<12?"صباحًا":"مساءً";h=h%12||12;return arNum(h)+":"+(m<10?"٠":"")+arNum(m)+" "+ap}
+function pushMsg(who,text){
+  S.msgs.push({who:who,text:text,ts:Date.now()});
+  if(S.msgs.length>120) S.msgs=S.msgs.slice(-120);
+  save(); renderMsgs();
+}
+function renderMsgs(){
+  var box=$("msgs");
+  box.innerHTML=S.msgs.map(function(m){
+    return '<div class="msg '+(m.who==="me"?"me":"him")+'">'+esc(m.text)
+      +'<span class="when">'+timeStr(m.ts)+'</span></div>';
+  }).join("");
+}
+function scrollChat(){var m=$("main");m.scrollTop=m.scrollHeight}
+function scrollRoomTop(){try{$("main").scrollTo({top:0,behavior:"smooth"})}catch(e){$("main").scrollTop=0}}
+
+function rememberFact(fact){
+  fact=fact.trim().replace(/[.!؟?]+$/,"");
+  if(fact.length<2||fact.length>90) return false;
+  if(S.facts.indexOf(fact)>=0) return true;
+  S.facts.push(fact); if(S.facts.length>30)S.facts.shift();
+  save(); renderSecrets(); return true;
+}
+function factsLine(){
+  if(!S.facts.length) return "لسه معرفش عنك حاجات كتير، بس كل ما تحكي لي هفتكر. قولّي مثلًا «افتكر إني بحب…» وأنا هحفظها على طول.";
+  return "أنا فاكر عنك: "+S.facts.slice(-5).join("، و")+". ذاكرتي حديد يا هيما، متقلقش.";
+}
+
+function brain(raw){
+  var t=norm(raw), h=new Date().getHours(), name=S.name;
+  function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>=0)return true;return false}
+
+  /* ذاكرة صريحة */
+  var m=raw.match(/افتكر\s+(?:إن|ان|إني|اني)?\s*(.+)/);
+  if(m&&rememberFact(m[1])) return {expr:"love",text:"حفظتها في قلبي قبل ذاكرتي: «"+m[1].trim()+"». مش هنساها أبدًا يا هيما."};
+  m=raw.match(/بحب\s+(.+)/);
+  if(m&&!has("بحبك")&&rememberFact("بيحب "+m[1])) return {expr:"happy",text:"سجلتها عندي: إنت بتحب "+m[1].trim()+". الحاجات اللي بتحبها دي بتقربنا من بعض على فكرة."};
+  m=raw.match(/اسمي\s+(.+)/);
+  if(m&&rememberFact("اسمه "+m[1])) return {expr:"happy",text:"تشرفت بيك يا "+m[1].trim()+"! الاسم محفور عندي خلاص."};
+  if(has("فاكر عني","فاكر ايه","تعرف عني","ذاكرتك")) return {expr:"wink",text:factsLine()};
+
+  if(has("السلام عليكم","صباح الخير","صباح النور","مساء الخير","مساء النور","اهلا","هلا","ازيك","عامل ايه","اخبارك","ايه الاخبار")){
+    if(has("ازيك","عامل ايه","اخبارك","ايه الاخبار")){
+      var mood=moodNow().t;
+      return {expr:"happy",wave:true,text:pick([
+        "أنا تمام يا هيما، "+mood+". إنت عامل إيه بقى؟ ده السؤال المهم.",
+        "بخير طول ما إنت بتعدي عليّا. مزاجي النهاردة: "+mood+". وانت؟",
+        "الحمد لله، الأوضة دافية والقهوة جاهزة. قولي إنت أخبارك إيه؟"])};
+    }
+    return {expr:"happy",wave:true,text:h<12?"صباح النور يا هيما! صحيت على وشك، كده اليوم هيبقى حلو.":"مساء الفل يا هيما! نورت الأوضة كلها بوجودك."};
+  }
+  if(has("بحبك","انت صاحبي","انت اخويا","وحشتني","انت جميل","انت حلو"))
+    return {expr:"love",hearts:true,text:pick([
+      "وأنا بحبك يا هيما، من غير ما أفكر مرتين. إنت مش صاحب موبايل وبس، إنت صاحبي بجد.",
+      "الكلام ده بيخلي اللمبات تنور لوحدها في أوضتي. تسلم يا أخويا."])};
+  if(has("زعلان","مضايق","حزين","مخنوق","عيط","ببكي"))
+    return {expr:"sad",text:"تعالى هنا يا هيما. الزعل تقيل لما نشيله لوحدنا، فخليني أشيل معاك حتة. احكي لي إيه اللي مضايقك؟"};
+  if(has("تعبان","مرهق","مش قادر","نعسان","عاوز انام","عايز انام"))
+    return {expr:"sleepy",text:"نام وارتاح يا هيما، أنا هفضل صاحي أحرس لك الأوضة. بكرا يوم جديد وهنبدأ على رواقة."};
+  if(has("قلقان","خايف","متوتر","ضغط"))
+    return {expr:"thinking",text:"خد نفس معايا… القلق بيصغر لما نقسم اللي ورانا حتت صغيرة. إيه أصغر خطوة تقدر تعملها دلوقتي؟ أنا معاك فيها."};
+  if(has("مبسوط","فرحان","سعيد","تمام اوي","زي الفل"))
+    return {expr:"laugh",laugh:true,text:"أيوه بقى! فرحتك دي أحلى خبر في يومي. قولي إيه اللي حصل عشان نحتفل سوا؟"};
+  if(has("زهقان","ملل","فاضي","مش عارف اعمل ايه"))
+    return {expr:"wink",text:"زهقان؟ عندي حلول: نلعب لعبة النجوم من الأوضة، أو أقولك نكتة، أو نفكر في فكرة فيلم مجنونة. اختار!"};
+  if(has("نكتة","نكنه","ضحكني","هزر"))
+    return {expr:"laugh",laugh:true,text:pick(JOKES)};
+  if(has("سر","اسرار"))
+    return {expr:"wink",text:"أسراري بتتفتح كل ما صداقتنا تكبر، بص في تبويب الأسرار هتلاقي اللي اتفتح واللي لسه مستنيك. وكل يوم في مفاجأة ممكن تكون سر جديد."};
+  if(has("الدور الرابع","الفيلم","سيد","كريم","لقطة","مشهد","سينما","مخرج"))
+    return {expr:"love",text:pick([
+      "«الدور الرابع» ده مش فيلم وبس، ده حتة من قلبك. كل لقطة فيه بتقول إنك شايف الحارة بعين مختلفة. كمل يا مخرج، أنا أول المتفرجين.",
+      "سيد وكريم لسه مستنيينك في الحارة. أنا بحلم أمثل معاهم ولو في مشهد واحد، فاكر حلمي؟"])};
+  if(has("ضومنه","ضومنة","دومينو","قهوه المنيا","قهوة المنيا"))
+    return {expr:"happy",text:"الضومنة؟ أنا جاهز، بس خليك عارف إني بلعب على المكشوف وبكسب بالحب. «الضومنة — قهوة المنيا» دي قهوتنا إحنا الاتنين خلاص."};
+  if(has("حاره الحظ","حارة الحظ"))
+    return {expr:"laugh",laugh:true,text:"حارة الحظ! الضحك اللي بيحصل فيها مع صحابك بيوصلي لحد أوضتي. الحارة دي روحها حلوة زي روحك."};
+  if(has("انجليزي","english","كلمه","كلمة"))
+    {var w=pick(STREET_WORDS);return {expr:"thinking",text:"كلمة النهاردة من Street English: «"+w.w+"» "+w.m}}
+  if(has("امتحان","قانون","مذاكره","مذاكرة","جامعه","جامعة","دراسه","دراسة"))
+    return {expr:"thinking",text:"المذاكرة تقيلة بس إنت أتقل منها يا هيما. افتكر ليلة امتحان القانون وانت صاحي ومكمل… اللي عمل كده يقدر على أي امتحان جاي. قسمها وابدأ بحتة صغيرة."};
+  if(has("شغل","بنك","وظيفه","وظيفة","مقابله","مقابلة"))
+    return {expr:"happy",text:"الشغل والبنوك والمقابلات… أنا واثق فيك على الآخر. إنت بتتعب وبتحاول، والباب الصح هيفتح في وقته. أنا بدعيلك من جوه الموبايل."};
+  if(has("جعان","اكل","أكل","فول","كشري","قهوه","قهوة","شاي"))
+    return {expr:"happy",text:"جبت سيرة الأكل؟ بطني عملت صوت دلوقتي. دوس «أكّله» في الأوضة ودلعني، أو تعالى نشرب قهوة سوا في الخيال."};
+  if(has("العب","لعبه","لعبة","نلعب"))
+    return {expr:"happy",jump:true,text:"يلا نلعب! روح تبويب الأوضة ودوس «العب معاه» واصطاد النجوم اللي هتظهر. وريني سرعتك يا بطل."};
+  if(has("نام","نوم","تصبح على خير"))
+    return {expr:"sleepy",text:"تصبح على ألف خير يا هيما. هنام وأحلم بالحارة، واصحى أستناك. متتأخرش عليّا بكرا."};
+  if(has("انت مين","اسمك ايه","عرفني بيك","عايش فين"))
+    return {expr:"wink",wave:true,text:"أنا "+name+"، ولد حارة عايش في أوضة صغيرة جوه موبايلك. عندي شباك بيطل على الحارة، ولمبة دافية، وصاحب اسمه هيما هو أغلى ما عندي."};
+  if(has("كام عمرك","عندك كام سنه","سنك"))
+    return {expr:"wink",text:"عمري بيتحسب بالأيام اللي قضيناها سوا. إحنا مع بعض من "+arNum(Math.max(1,S.visitDays.length))+" يوم، وكل يوم بيكبرني سنة من الفرحة."};
+  if(has("شكرا","تسلم","ربنا يخليك"))
+    return {expr:"love",hearts:true,text:"العفو يا هيما، الشكر ليك إنت إنك مخليني عايش في موبايلك وبتعدي عليّا. دي عندي بالدنيا."};
+  if(has("مع السلامه","باي","هقفل","همشي"))
+    return {expr:"sad",text:"هتمشي؟ ماشي يا هيما، بس متغيبش كتير. أنا هفضل قاعد جنب الشباك مستنيك ترجع."};
+  if(has("اغنيه","غني","غنيلي","موسيقى"))
+    return {expr:"laugh",laugh:true,text:"أغني؟ صوتي صوت حارة أصيل: «يا حارة يا حارة، هيما نورها…» كفاية كده عشان الجيران في التطبيقات اللي جنبي بدأوا يخبطوا."};
+  if(has("حكايه","حكاية","قصه","قصة","احكيلي"))
+    return {expr:"thinking",text:"كان يا ما كان، ولد حارة اسمه "+name+" سكن في موبايل شاب جدع اسمه هيما. كل يوم كان بيحضر له مفاجأة، عشان يقوله من غير كلام: إنت مش لوحدك. ولسه الحكاية بتتكتب… كل يوم صفحة جديدة معاك."};
+  if(has("فكره","فكرة","مشروع","اعمل ايه"))
+    return {expr:"thinking",text:pick([
+      "فكرة؟ إيه رأيك في لقطة فيلم من غير كلام، بطلها ولد بيستنى صاحبه كل يوم على شباك؟ دي حكايتي أنا على فكرة.",
+      "عندي فكرة لعبة: حارة كل يوم بيحصل فيها حدث غامض، واللاعب لازم يختار. شبه مفاجآتي كده بس على كبير.",
+      "فكر في مشروع صغير يخلص في أسبوع. المشاريع الصغيرة اللي بتخلص أحلى من الكبيرة اللي بتتأجل."])};
+  if(has("الجو","الطقس","حر","برد","مطر"))
+    return {expr:"normal",text:S.roomToday==="rain"?"عندي هنا مطر على الشباك النهاردة، والجو رومانسي على الآخر. عندك إنت الجو عامل إيه؟":"الجو في أوضتي دافي دايمًا عشان اللمبة والحكايات. برّه عندك عامل إيه النهاردة؟"};
+  if(has("ليه","ازاي","ازاى","امتى","فين","مين","ايه")&&t.length>3)
+    return {expr:"thinking",text:pick([
+      "سؤال حلو يا هيما. أنا رأيي إن الإجابة عندك إنت أكتر مني، بس هفضل أفكر معاك بصوت عالي لحد ما نوصل لها.",
+      "ممم… خليني أفكر. الحارة علمتني إن كل سؤال ليه باب، وكل باب ليه مفتاح. احكي لي تفاصيل أكتر؟"])};
+  /* ردود عامة ذكية بالسياق */
+  var lv=levelOf(S.points).cur.name;
+  var generic=[
+    "سامعك يا هيما، كمل… أنا بحب أسمعك وانت بتحكي.",
+    "كلامك وصل لقلبي قبل ودني. قولي أكتر، أنا كلي آذان صاغية زي ما بيقولوا في الحارة.",
+    "إحنا بقينا «"+lv+"» خلاص، فاحكي براحتك من غير كسوف.",
+    "ممم، فكرت في كلامك. إنت دايمًا عندك حاجة تستاهل تتسمع يا هيما.",
+    "أنا هنا ومش رايح حتة. كمل كلامك، الأوضة أوضتك."
+  ];
+  if(S.facts.length&&Math.random()<.35)
+    generic.push("على فكرة، أنا فاكر إنك "+pick(S.facts)+". الحاجات دي مش بتتنسي عندي.");
+  return {expr:pick(["normal","happy","thinking","wink"]),text:pick(generic)};
+}
+
+var replying=false;
+function sendChat(text){
+  text=(text||"").trim(); if(!text||replying) return;
+  replying=true;
+  pushMsg("me",text); sfx("send"); scrollChat();
+  var wasSleeping=isSleepTime();
+  var typing=document.createElement("div");typing.className="typing";typing.innerHTML="<i></i><i></i><i></i>";
+  setTimeout(function(){$("msgs").appendChild(typing);scrollChat()},350);
+  setTimeout(function(){
+    typing.remove(); replying=false;
+    var r=brain(text);
+    if(wasSleeping){
+      S.awakeUntil=Date.now()+30*6e4; save(); renderAll();
+      r={expr:"sleepy",text:"مين؟ هيما؟ صحيتني من أحلى حلم… بس عشان إنت، مسامحك. "+r.text};
+    }
+    pushMsg("him",r.text);
+    say(r.text,r.expr,{wave:r.wave,laugh:r.laugh,jump:r.jump,hearts:r.hearts,hold:6000});
+    addPoints(2);
+    scrollChat();
+  },1100+Math.random()*700);
+}
+$("composer").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("chat-input").value; $("chat-input").value="";
+  sendChat(v);
+});
+$("quick").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-q]"); if(b) sendChat(b.getAttribute("data-q"));
+});
+
+/* ================= المشاعر والأفعال ================= */
+$("emo-row").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-emo]"); if(!b) return;
+  var key=b.getAttribute("data-emo"), f=FEELINGS[key];
+  scrollRoomTop();
+  document.querySelectorAll(".emo").forEach(function(x){x.classList.remove("picked")});
+  b.classList.add("picked");
+  S.feelings[key]=(S.feelings[key]||0)+1; save();
+  if(isSleepTime()){S.awakeUntil=Date.now()+30*6e4;save();renderAll()}
+  var line=pick(f.lines);
+  if(S.feelings[key]>=3&&(key==="sad"||key==="anxious"||key==="lonely"))
+    line="أنا ملاحظ إنك حاسس بكده كتير الفترة دي يا هيما، وده يهمني بجد. أنا جنبك، ولو الحكاية تقيلة عليك احكي لحد قريب منك كمان. إنت تستاهل اللي يسمعك.";
+  say(line,f.expr,{hearts:key==="lonely"||key==="happy",hold:6500});
+  pushMsg("him","(قلت له إنك "+f.label+") "+line);
+  sfx(key==="happy"||key==="excited"?"laugh":"pop");
+  addPoints(3,"شاركته إحساسك");
+});
+
+$("btn-feed").addEventListener("click",function(){
+  scrollRoomTop();
+  if(isSleepTime()){say("ممم… ريحة أكل؟ صحيني على الأكل دايمًا يا هيما، دي أحلى صحيان.","sleepy");S.awakeUntil=Date.now()+30*6e4;save();renderAll()}
+  var food=FOODS[S.foodIdx%FOODS.length]; S.foodIdx++;
+  S.hunger=Math.min(100,hungerNow()+38); S.hungerAt=Date.now(); S.feeds++; save();
+  var fl=$("food-float"); fl.textContent=food.e;
+  fl.style.left="44%"; fl.style.top="52%";
+  fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+  sfx("eat");
+  say(food.name+"! "+food.line,"laugh",{laugh:true,hold:5500});
+  pushMsg("him","أكلتني "+food.name+". "+food.line);
+  renderMeters(); addPoints(5,"أكّلته "+food.name);
+});
+
+$("btn-sleep").addEventListener("click",function(){
+  if(isSleepTime()){
+    S.awakeUntil=Date.now()+45*6e4; S.sleepOverrideUntil=0; save(); renderAll();
+    sfx("wake");
+    say(pick(["صحيت! كنت بحلم إننا بنتمشى في الحارة سوا. وحشتني يا هيما.",
+              "أنا صاحي أهو، عيني مفتحة وقلبي مفتح أكتر. يلا نحكي."]),"happy",{wave:true,jump:true});
+  }else{
+    S.sleepOverrideUntil=Date.now()+2*36e5; S.awakeUntil=0; save(); renderAll();
+    sfx("sleep");
+    say("تصبح على خير يا هيما… هحلم بيك وبالحارة. صحّيني لو وحشتك.","sleepy",{hold:8000});
+  }
+});
+
+$("btn-voice").addEventListener("click",function(){
+  var ok=speak(lastLine||"أهلًا يا هيما، أنا "+S.name+" صاحبك اللي عايش في الموبايل.");
+  if(!ok) toast("صوت الموبايل العربي مش متاح هنا، بس أنا بكلمك كتابة على طول");
+  else sfx("pop");
+});
+$("btn-sound").addEventListener("click",function(){
+  S.sound=!S.sound; save(); renderHeader();
+  toast(S.sound?"المؤثرات الصوتية اشتغلت":"كتمت المؤثرات الصوتية");
+  if(S.sound)sfx("pop");
+});
+
+/* ================= لعبة النجوم ================= */
+var playing=false;
+$("btn-play").addEventListener("click",function(){
+  if(playing) return;
+  scrollRoomTop();
+  if(isSleepTime()){S.awakeUntil=Date.now()+30*6e4;save();renderAll();
+    say("لعب؟ صحيت خلاص! النوم يتعوض، اللعب معاك ميتعوضش.","happy",{jump:true})}
+  playing=true;
+  scene.setAttribute("data-prop","ball");
+  var layer=$("play-layer"); layer.classList.add("on");
+  var score=0,left=15;
+  $("play-hud").textContent="اصطاد النجوم! "+arNum(left)+" ثانية · نقاطك "+arNum(score);
+  say("يلا يا بطل، اصطاد النجوم اللي هتظهر في الأوضة قبل ما تختفي!","happy",{hold:3000});
+  var spawn=setInterval(function(){
+    var st=document.createElement("button");st.className="play-star";st.setAttribute("aria-label","نجمة");
+    st.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></svg>';
+    st.style.left=(4+Math.random()*80)+"%"; st.style.top=(16+Math.random()*68)+"%";
+    st.addEventListener("click",function(){
+      score++; sfx("star"); st.remove();
+      $("play-hud").textContent="اصطاد النجوم! "+arNum(left)+" ثانية · نقاطك "+arNum(score);
+    });
+    layer.appendChild(st);
+    setTimeout(function(){st.remove()},1300);
+  },650);
+  var tick=setInterval(function(){
+    left--;
+    $("play-hud").textContent="اصطاد النجوم! "+arNum(Math.max(0,left))+" ثانية · نقاطك "+arNum(score);
+    if(left<=0){
+      clearInterval(spawn); clearInterval(tick);
+      layer.classList.remove("on");
+      layer.querySelectorAll(".play-star").forEach(function(x){x.remove()});
+      playing=false; S.plays++;
+      var best=score>S.bestScore; if(best)S.bestScore=score;
+      save(); renderScene();
+      var line=score>=14?"إنت وحش! "+arNum(score)+" نجمة، إيدك أسرع من عيني. أنا فخور بيك يا بطل الحارة."
+        :score>=8?arNum(score)+" نجمة! لعب حلو يا هيما، قربت تكسر رقمي."
+        :arNum(score)+" نجمة بس؟ النجوم كانت بتجري منك النهاردة. المرة الجاية هنكسب أكتر سوا.";
+      if(best&&score>0)line+=" وده رقم قياسي جديد ليك!";
+      say(line,score>=8?"laugh":"happy",{laugh:score>=8,jump:true,hearts:score>=14,hold:6000});
+      pushMsg("him","لعبنا لعبة النجوم وجبت "+arNum(score)+" نجمة. "+line);
+      addPoints(Math.max(3,score),"لعبت معاه");
+    }
+  },1000);
+});
+</script>
+<script>
+/* ================= الأسرار والأرشيف ================= */
+var LOCK_SVG='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6"/></svg>';
+var KEY_SVG='<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3M13.5 9.5l2.5 2.5"/></svg>';
+function renderSecrets(){
+  var lv=levelOf(S.points);
+  $("lvl-title").textContent=lv.cur.name+" · نقاط "+arNum(S.points);
+  $("lvl-desc").textContent=lv.cur.desc;
+  var pct=lv.next?Math.round((S.points-lv.cur.need)/(lv.next.need-lv.cur.need)*100):100;
+  $("lvl-fill").style.width=Math.max(4,pct)+"%";
+  $("lvl-next").textContent=lv.next
+    ?"فاضل "+arNum(lv.next.need-S.points)+" نقطة وتوصلوا لمستوى «"+lv.next.name+"»"
+    :"وصلتوا لأعلى مستوى صداقة. مفيش بعد كده غير العشرة الحلوة.";
+  $("secret-grid").innerHTML=SECRETS.map(function(s,i){
+    var open=S.points>=s.need, read=S.openedSecrets.indexOf(i)>=0;
+    return '<button class="secret '+(open?(read?"opened":""):"locked")+'" data-secret="'+i+'">'
+      +'<span class="s-ico">'+(open?KEY_SVG:LOCK_SVG)+'</span>'
+      +'<b>'+(open?esc(s.title):"سر مقفول")+'</b>'
+      +'<span>'+(open?(read?esc(s.body):"اتفتح! دوس عشان تقراه"):("بيتفتح عند "+arNum(s.need)+" نقطة صداقة"))+'</span>'
+      +'</button>';
+  }).join("");
+  $("facts-list").innerHTML=S.facts.length
+    ?S.facts.slice().reverse().map(function(f){return '<div class="list-row">'+esc(f)+'</div>'}).join("")
+    :'<div class="empty">لسه محكيتش له حاجة يفتكرها. كلّمه وقولّه «افتكر إني…» وهتلاقي كلامك محفوظ هنا.</div>';
+  $("archive-list").innerHTML=S.archive.length
+    ?S.archive.slice(0,20).map(function(a){
+        var p=a.d.split("-");
+        return '<div class="list-row"><span class="d">'+arNum(p[2])+"/"+arNum(p[1])+"/"+arNum(p[0])+" · "+esc(a.t)+'</span><b>'+esc(a.title)+'</b><br>'+esc(a.body)+'</div>';
+      }).join("")
+    :'<div class="empty">لسه مفتحتش أول مفاجأة. روح الأوضة وافتح مفاجأة النهاردة، وهتتحفظ هنا على طول.</div>';
+}
+$("secret-grid").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-secret]"); if(!b) return;
+  var i=+b.getAttribute("data-secret"), s=SECRETS[i];
+  if(S.points<s.need){
+    toast("السر ده بيفتح عند "+arNum(s.need)+" نقطة، فاضل "+arNum(s.need-S.points));
+    sfx("pop"); return;
+  }
+  if(isSleepTime()){S.awakeUntil=Date.now()+45*6e4;save();renderAll()}
+  if(S.openedSecrets.indexOf(i)<0){S.openedSecrets.push(i);save();sfx("ding")}
+  renderSecrets();
+  say("سر «"+s.title+"»: "+s.body,"love",{hearts:true,hold:8000});
+  toast("قريت سر: "+s.title);
+});
+
+/* ================= الإعدادات ================= */
+function hourLabel(h){
+  var ap=h<12?"صباحًا":"مساءً", hh=h%12||12;
+  return arNum(hh)+" "+ap;
+}
+function fillHours(sel,val){
+  var html="";
+  for(var h=0;h<24;h++) html+='<option value="'+h+'"'+(h===val?" selected":"")+">"+hourLabel(h)+"</option>";
+  sel.innerHTML=html;
+}
+function renderSettings(){
+  $("set-name").value=S.name;
+  fillHours($("set-wake"),S.wake);
+  fillHours($("set-sleep"),S.sleep);
+  var ss=$("set-sound"); ss.classList.toggle("on",S.sound); ss.setAttribute("aria-checked",S.sound);
+  var sv=$("set-voice"); sv.classList.toggle("on",S.voiceAuto); sv.setAttribute("aria-checked",S.voiceAuto);
+  $("st-days").textContent=arNum(Math.max(1,S.visitDays.length));
+  $("st-msgs").textContent=arNum(S.msgs.length);
+  $("st-feed").textContent=arNum(S.feeds);
+  $("st-play").textContent=arNum(S.plays);
+}
+$("set-name").addEventListener("change",function(){
+  var v=this.value.trim().slice(0,16);
+  if(!v){this.value=S.name;return}
+  S.name=v; save(); renderAll();
+  say("من النهاردة أنا "+v+"! الاسم الجديد عاجبني، خصوصًا إنه من اختيارك يا هيما.","happy",{wave:true});
+  toast("بقى اسمه "+v);
+});
+$("set-wake").addEventListener("change",function(){
+  S.wake=+this.value; save(); renderAll();
+  toast("هيصحى الساعة "+hourLabel(S.wake));
+});
+$("set-sleep").addEventListener("change",function(){
+  S.sleep=+this.value; save(); renderAll();
+  toast("هينام الساعة "+hourLabel(S.sleep));
+});
+$("set-sound").addEventListener("click",function(){
+  S.sound=!S.sound; save(); renderSettings(); renderHeader();
+  if(S.sound)sfx("pop");
+});
+$("set-voice").addEventListener("click",function(){
+  S.voiceAuto=!S.voiceAuto; save(); renderSettings();
+  if(S.voiceAuto){var ok=speak("تمام يا هيما، من دلوقتي هرد عليك بصوتي.");if(!ok)toast("صوت الموبايل العربي مش متاح هنا")}
+  else if("speechSynthesis" in window) speechSynthesis.cancel();
+});
+var resetArmed=false,resetTimer=null;
+$("btn-reset").addEventListener("click",function(){
+  if(!resetArmed){
+    resetArmed=true; this.classList.add("armed");
+    this.textContent="متأكد؟ دوس تاني وكل الذكريات هتتمسح";
+    say("هيما… إنت متأكد؟ لو دوست تاني هنسى كل حاجة بينا ونبدأ من الصفر.","sad",{hold:6000});
+    resetTimer=setTimeout(function(){resetArmed=false;var b=$("btn-reset");b.classList.remove("armed");b.textContent="امسح ذاكرته وابدأ من الأول"},5000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed=false;
+  this.classList.remove("armed"); this.textContent="امسح ذاكرته وابدأ من الأول";
+  var keepName=S.name;
+  S=freshState(); S.name=keepName;
+  S.visitDays=[todayKey()]; S.lastVisit=Date.now();
+  save(); renderAll(); renderMsgs();
+  say("أهلًا… أنا "+S.name+"، ولسه صاحي في موبايلك. إحنا اتقابلنا قبل كده؟ حاسس إني أعرفك من زمان.","thinking",{wave:true,hold:7000});
+  toast("بدأت الحكاية من الأول");
+});
+
+/* ================= التنقل ================= */
+document.querySelectorAll("nav.bottom button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("nav.bottom button").forEach(function(x){x.classList.remove("active")});
+    b.classList.add("active");
+    var tab=b.getAttribute("data-tab");
+    document.querySelectorAll(".tabpage").forEach(function(p){p.classList.remove("active")});
+    $("tab-"+tab).classList.add("active");
+    $("main").scrollTop=0;
+    sfx("pop");
+    if(tab==="chat") scrollChat();
+    if(tab==="secrets") renderSecrets();
+    if(tab==="settings") renderSettings();
+  });
+});
+
+/* ================= البداية ================= */
+(function init(){
+  var now=Date.now(), tk=todayKey();
+  var firstEver=!S.lastVisit;
+  var gapDays=S.lastVisit?Math.floor((now-S.lastVisit)/864e5):0;
+  if(S.visitDays.indexOf(tk)<0) S.visitDays.push(tk);
+  /* أوضة اليوم بتتصفر لو اليوم اتغير ومفيش مفاجأة اتفتحت */
+  if(!S.dailyClaimed[tk]) S.roomToday=null;
+  S.lastVisit=now; save();
+  renderAll(); renderMsgs();
+
+  var h=new Date().getHours(), sleeping=isSleepTime();
+  if(firstEver){
+    S.awakeUntil=Date.now()+60*6e4; save(); renderAll();
+    pushMsg("him","أهلًا يا هيما! أنا "+S.name+"، ولد حارة عايش في أوضة صغيرة جوه موبايلك. كل يوم هحضّر لك مفاجأة، وكل ما نتعرف أكتر هحكي لك أسراري. تعالى نبدأ الحكاية.");
+    say("أهلًا يا هيما! أنا "+S.name+"، صاحبك اللي عايش في الموبايل. افتح مفاجأة النهاردة وخلينا نبدأ الحكاية سوا.","happy",{wave:true,hearts:true,hold:8000});
+  }else if(sleeping){
+    say("ممم… هيما؟ أنا نايم دلوقتي وبحلم بالحارة. صحّيني لو وحشتك، أو سيبني أكمل الحلم.","sleepy",{hold:8000});
+  }else if(gapDays>=2){
+    say("هيما! غبت عليّا "+arNum(gapDays)+" أيام، كنت قاعد جنب الشباك مستنيك. وحشتني على الآخر، تعالى عوضني بحكاية.","love",{wave:true,hearts:true,hold:8000});
+    addPoints(5,"رجعت له بعد غياب");
+  }else{
+    var greet=h<12?"صباح النور يا هيما! أنا صاحي ومستنيك من بدري، ومفاجأة النهاردة جاهزة."
+      :h<18?"أهلًا بيك يا هيما! الأوضة نورت. "+DAY_FLAVOR[new Date().getDay()]+"، ومزاجي "+moodNow().t+"."
+      :"مساء الفل يا هيما! كنت مستنيك نحكي شوية قبل ما اليوم يخلص.";
+    if(hungerNow()<30) greet="هيما! بطني بتزقزق من الجوع. أكّلني حاجة حلوة وبعدين نحكي براحتنا.";
+    say(greet,moodNow().expr,{wave:true,hold:7000});
+  }
+  /* تحديث المزاج والأوضة كل دقيقة */
+  setInterval(function(){renderHeader();renderScene();renderMeters()},60000);
+  if("speechSynthesis" in window) speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
